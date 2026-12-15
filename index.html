@@ -236,6 +236,13 @@ tr.tot td{background:var(--panel2)}
 .mosaic img{border-color:var(--panel)}
 @media(max-width:900px){.shell{background:none}aside{background:#010409}}
 .pill.lost{color:var(--bad);border-color:rgba(248,81,73,.5);background:rgba(248,81,73,.1)}
+.wsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.ws{padding:14px 16px;border-left:3px solid var(--ok)}.ws b{display:block;font-size:28px;font-weight:700;color:var(--ok);line-height:1.2}.ws span{font-size:12.5px;color:var(--ink2);font-weight:600}
+.wsum .ws:nth-child(5){border-left-color:var(--warn)}.wsum .ws:nth-child(5) b{color:var(--warn)}
+table.work td:first-child{white-space:nowrap;color:var(--ok)}table.work td:first-child b{color:var(--ok)}
+table.work td a{font-weight:600;white-space:nowrap}
+.pill.hot{color:var(--warn);border-color:rgba(210,153,34,.6);background:rgba(210,153,34,.12)}
+@media(max-width:900px){.wsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body data-week="2026-12-15">
@@ -248,6 +255,7 @@ tr.tot td{background:var(--panel2)}
  <div class="wl" id="weeks-side"></div>
  <div class="grp">THIS REPORT</div>
  <nav id="nav">
+  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg>This week's work</a>
   <a href="#summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Overview</a>
   <a href="#stores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg>Stores</a>
   <a href="#partners"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0M3 21a7 7 0 0 1 18 0M12 7a3 3 0 1 0 0-6"/></svg>Partnerships</a>
@@ -263,6 +271,32 @@ tr.tot td{background:var(--panel2)}
 <div class="top"><button class="hb-btn" type="button" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="side"><i></i></button><div class="crumb">Weekly reports / <b>Tue 15 Dec 2026</b> / <b id="cur">Overview</b></div><nav class="weeksel" id="weeks" aria-label="Choose a week"><a class="wt on" href="/weekly-reports/" aria-current="page"><b>Tue 15 Dec 2026</b><small>Published 2:29 PM</small></a></nav></div>
 <div class="content">
 
+
+<section class="sec" id="work">
+ <div class="sh"><span>0</span><h2>This week's work</h2></div>
+ <p class="sub">Everything the team did from Wednesday 9 to Tuesday 15 December 2026, with the result of each task. Times are Qatar time.</p>
+ <div class="wsum">
+  <div class="card ws"><b>8</b><span>Tasks completed</span></div>
+  <div class="card ws"><b>24</b><span>Creators profiled</span></div>
+  <div class="card ws"><b>4</b><span>Messages sent</span></div>
+  <div class="card ws"><b>4</b><span>Replies received</span></div>
+  <div class="card ws"><b>1</b><span>Hot lead</span></div>
+ </div>
+ <div class="card scroll"><table class="stack work"><thead><tr><th>Date</th><th>What we did</th><th>Result</th><th>Status</th><th>Details</th></tr></thead><tbody>
+  <tr><td><b>14 Dec</b></td><td><b>Scouted new creators on TikTok.</b> Reviewed 58 screenshots of creator profiles and videos.</td><td>24 creators found and profiled: 7 best fits, 9 possible, 8 long shots</td><td><span class="pill on">Done</span></td><td><a href="#prospects">Prospects</a></td></tr>
+  <tr><td><b>14 Dec</b></td><td><b>Wrote a personal opener for each creator.</b> Friendly messages using their username and a video of theirs, with no sales pitch.</td><td>24 openers ready in the outreach tracker</td><td><span class="pill on">Done</span></td><td><a href="#pipeline">Pipeline</a></td></tr>
+  <tr><td><b>14 Dec, 10:31 PM</b></td><td><b>Started outreach.</b> Sent openers to TalesbyPre (43.6K) and Nainoo (110K).</td><td>Both replied within about an hour (11:33 PM and 11:45 PM)</td><td><span class="pill on">Done</span></td><td><a href="#conversations">Conversations</a></td></tr>
+  <tr><td><b>15 Dec, 12:49 PM</b></td><td><b>Followed up with both creators.</b> Asked about their work and plans, still with no pitch.</td><td>Both replied again the same day</td><td><span class="pill on">Done</span></td><td><a href="#conversations">Conversations</a></td></tr>
+  <tr><td><b>15 Dec, 2:15 PM</b></td><td><b>Qualified TalesbyPre.</b> She makes every episode herself and already teaches people how she does it.</td><td>Hot lead for a course. Next: introduce CREATIVE and book a call</td><td><span class="pill hot">Hot lead</span></td><td><a href="#conversations">Conversations</a></td></tr>
+  <tr><td><b>15 Dec</b></td><td><b>Qualified Nainoo.</b> Asked if the page has bigger plans.</td><td>Runs the page just for fun. Moved to low priority</td><td><span class="pill">Low priority</span></td><td><a href="#conversations">Conversations</a></td></tr>
+  <tr><td><b>15 Dec</b></td><td><b>Audited all four Whop stores.</b> Checked every product, price, user and sale.</td><td>4 businesses, 21 live products, 9 users, $0 revenue. Traffic is the problem</td><td><span class="pill on">Done</span></td><td><a href="#stores">Stores</a></td></tr>
+  <tr><td><b>This week</b></td><td><b>Tidied our systems.</b> Updated the Flozy pipeline, fixed the partnership contract template, set up the outreach tracker and launched this report website.</td><td>Every prospect and reply is now recorded, and reports are shared by link every Tuesday</td><td><span class="pill on">Done</span></td><td><a href="#archive">Past weeks</a></td></tr>
+ </tbody></table></div>
+ <div class="two" style="margin-top:16px">
+  <div class="card pad"><h3>Wins this week</h3><ul class="ls"><li><b>Outreach is working:</b> 2 of the first 2 creators replied within an hour.</li><li><b>Hot lead:</b> TalesbyPre already teaches her method, so she is ready for a course.</li><li><b>Full visibility:</b> every store, product, prospect and conversation is now tracked.</li></ul></div>
+  <div class="card pad dec"><h3>Still open</h3><ul class="ls"><li>Send openers to the other 22 creators.</li><li>Book the first discovery call (target: TalesbyPre).</li><li>Call Sunday and Ade about their zero-visitor stores.</li></ul></div>
+ </div>
+</section>
 
 <section class="sec" id="summary">
  <div class="hero">
@@ -470,13 +504,13 @@ hb.addEventListener("click",()=>setM(!document.body.classList.contains("menu")))
 document.getElementById("scrim").addEventListener("click",()=>setM(false));
 document.getElementById("side").addEventListener("click",ev=>{if(ev.target.closest("a"))setM(false)});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")setM(false)});
-const SEC=[...document.querySelectorAll("section.sec")],NAMES={summary:"Overview",stores:"Stores",partners:"Partnerships",pipeline:"Pipeline",prospects:"Prospects",conversations:"Conversations",plan:"Issues and plan",archive:"Past weeks"};
+const SEC=[...document.querySelectorAll("section.sec")],NAMES={work:"This week\'s work",summary:"Overview",stores:"Stores",partners:"Partnerships",pipeline:"Pipeline",prospects:"Prospects",conversations:"Conversations",plan:"Issues and plan",archive:"Past weeks"};
 SEC.forEach((x,i)=>{const p=SEC[i-1],n=SEC[i+1],d=document.createElement("div");d.className="pn";d.innerHTML=(p?`<a href="#${p.id}"><small>Previous</small>← ${NAMES[p.id]}</a>`:"")+(n?`<a class="nx2" href="#${n.id}"><small>Next</small>${NAMES[n.id]} →</a>`:"");x.appendChild(d)});
-const route=()=>{const id=(location.hash||"#summary").slice(1),t=SEC.find(x=>x.id===id)||SEC[0];SEC.forEach(x=>x.classList.toggle("show",x===t));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+t.id));document.getElementById("cur").textContent=NAMES[t.id];window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0)};
+const route=()=>{const id=(location.hash||"#work").slice(1),t=SEC.find(x=>x.id===id)||SEC[0];SEC.forEach(x=>x.classList.toggle("show",x===t));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+t.id));document.getElementById("cur").textContent=NAMES[t.id];window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0)};
 addEventListener("load",()=>setTimeout(()=>window.scrollTo(0,0),0));history.scrollRestoration="manual";
 addEventListener("hashchange",route);route();
 const links=[...document.querySelectorAll("#nav a")];
 }
 </script>
-<script src="/weekly-reports/weeks.js?v=2026121508"></script>
+<script src="/weekly-reports/weeks.js?v=2026121509"></script>
 </body></html>
