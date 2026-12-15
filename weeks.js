@@ -1,6 +1,6 @@
 /* One entry per Tuesday report, newest first. Add a new line every Tuesday. */
 window.WEEKS=[
- {date:"2026-12-15",label:"Tue 15 Dec 2026",stamp:"Published 2:29 PM · updated 6:20 PM, Qatar time"}
+ {date:"2026-12-15",label:"Tue 15 Dec 2026",stamp:"Published 2:29 PM · updated 6:25 PM, Qatar time"}
 ];
 window.NEXT={label:"Tue 22 Dec 2026",stamp:"Due by 4:00 PM, Qatar time"};
 (function(){
