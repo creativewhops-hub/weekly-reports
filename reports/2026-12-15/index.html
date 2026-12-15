@@ -169,6 +169,73 @@ body.menu .scrim{display:block;position:fixed;inset:0;z-index:30;background:rgba
 @media(max-width:600px){.pg{grid-template-columns:1fr}.hb{grid-template-columns:1fr}.hlogo{grid-row:auto}.mosaic{grid-column:1}h1{font-size:22px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;color:var(--mute);font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* ---- flat admin theme (overrides) ---- */
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2129;--line:#30363d;--line2:#21262d;--ink:#e6edf3;--ink2:#c9d1d9;--mute:#8b949e;--acc:#2f81f7;--accs:rgba(47,129,247,.12);--ok:#3fb950;--oks:rgba(63,185,80,.12);--warn:#d29922;--warns:rgba(210,153,34,.1);--bad:#f85149;--grad:#2f81f7}
+body{background:var(--bg)!important}
+.card{border-radius:10px;box-shadow:none;background:var(--panel)}
+.shell{background:linear-gradient(90deg,#010409 247px,var(--line) 247px,var(--line) 248px,transparent 248px)}
+aside{background:#010409}
+.brand{border-color:var(--line)}
+.wl .wt.on{background:rgba(63,185,80,.12);border-color:rgba(63,185,80,.6)}.wl .wt.on b{color:var(--ok)}.wl .wt.on small{color:var(--ink2)}
+.wl .wt.nx{border-color:var(--line)}
+aside nav a.on{background:var(--accs);color:#fff;box-shadow:inset 3px 0 0 var(--acc)}aside nav a.on svg{color:var(--acc)}
+.top{background:rgba(13,17,23,.92)}
+.weeksel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
+.weeksel .wt{border:0;background:transparent;padding:6px 12px}
+.weeksel .wt.on{background:#238636;border-radius:7px}.weeksel .wt.on b,.weeksel .wt.on small{color:#fff}
+.weeksel .wt.nx{border:0;opacity:.55}
+h2{border-left:0;padding-left:0}.sub{padding-left:0}
+.ph1{border-bottom:1px solid var(--line)}
+/* overview header like a page header */
+.hb{background:var(--panel)!important;padding:20px 22px;grid-template-columns:auto minmax(0,1fr)}
+.hlogo{width:48px;height:48px;border-radius:10px;box-shadow:none;border:1px solid var(--line)}
+.eb{color:var(--mute)!important;font-weight:500}
+h1{font-size:24px;font-weight:700}
+/* KPI cards: left stripe + coloured numbers */
+.kpi{border-left:3px solid var(--line);padding:16px 18px}
+.kpi b{font-size:30px}
+.kpis .kpi:nth-child(1){border-left-color:var(--bad)}.kpis .kpi:nth-child(1) b{color:var(--bad)}
+.kpis .kpi:nth-child(2){border-left-color:var(--acc)}
+.kpis .kpi:nth-child(3){border-left-color:var(--acc)}
+.kpis .kpi:nth-child(4){border-left-color:var(--ok)}.kpis .kpi:nth-child(4) b{color:var(--ok)}
+.kpis .kpi:nth-child(5){border-left-color:var(--warn)}.kpis .kpi:nth-child(5) b{color:var(--warn);background:none;-webkit-text-fill-color:currentColor}
+.kpis .kpi:nth-child(6){border-left-color:var(--ok)}.kpis .kpi:nth-child(6) b{color:var(--ok);background:none;-webkit-text-fill-color:currentColor}
+.kpi span{color:var(--ink2);font-weight:600}
+.dec{background:var(--panel)!important;border-left:3px solid var(--warn)}
+ul.ls li::before{background:var(--ok)}
+/* tables */
+th{background:var(--panel2);color:var(--ink2);font-weight:600;font-size:12.5px}
+td{border-color:var(--line2)}
+td b{color:#fff}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+tr.tot td{background:var(--panel2)}
+/* outlined status pills */
+.pill{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:2px 10px;letter-spacing:.02em}
+.pill.on{background:var(--oks);border-color:rgba(63,185,80,.6);color:var(--ok)}
+/* prospects */
+.filt{background:var(--panel)}
+.filt button[aria-pressed=true]{background:#238636}
+.ps{background:var(--panel2)}
+.ps .g b{color:var(--warn)}
+.ph h4{color:#fff}
+.ph small{color:var(--ok)}
+.ph i{background:var(--panel2);color:var(--ink2);border:1px solid var(--line)}
+.ph img,.ph i{box-shadow:none}
+/* funnel */
+.fr .bar{background:var(--panel2)}.fr .bar i{background:var(--acc)}
+/* chats */
+.us{background:#1f6feb!important}
+.them{background:var(--panel2);border:1px solid var(--line)}
+.cs{background:var(--panel2)}
+/* misc */
+.ev::before{border-color:var(--ok);background:var(--bg)}
+.ev b{color:var(--ok)}
+.note{background:var(--warns);border-color:rgba(210,153,34,.4)}
+.pn a{background:var(--panel)}
+.pn a:hover{border-color:var(--acc)}
+.mosaic img{border-color:var(--panel)}
+@media(max-width:900px){.shell{background:none}aside{background:#010409}}
+.pill.lost{color:var(--bad);border-color:rgba(248,81,73,.5);background:rgba(248,81,73,.1)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body data-week="2026-12-15">
@@ -255,8 +322,8 @@ body.menu .scrim{display:block;position:fixed;inset:0;z-index:30;background:rgba
  <div class="card scroll"><table class="stack"><thead><tr><th>Creator</th><th>Audience</th><th>Store</th><th>Terms</th><th>Status</th><th>Since</th></tr></thead><tbody>
   <tr><td><b>Sunday</b> (@sundaze45)</td><td>~77K TikTok</td><td>Sundaze Media</td><td>50/50 net revenue</td><td><span class="pill on">Signed</span></td><td>Aug 2026</td></tr>
   <tr><td><b>Ade</b> (Building Discipline)</td><td>n/a</td><td>Get Your Life Together</td><td>Per contract</td><td><span class="pill on">Signed</span></td><td>Jul 2026</td></tr>
-  <tr><td><b>TalesbyOma</b> (Jessica)</td><td>701K TikTok</td><td>Not built</td><td>30/70 (agreed)</td><td><span class="pill">Lost</span></td><td>26 Nov 2026</td></tr>
-  <tr><td><b>Amarachi</b></td><td>n/a</td><td>None</td><td>n/a</td><td><span class="pill">Lost</span></td><td>Jul 2026</td></tr>
+  <tr><td><b>TalesbyOma</b> (Jessica)</td><td>701K TikTok</td><td>Not built</td><td>30/70 (agreed)</td><td><span class="pill lost">Lost</span></td><td>26 Nov 2026</td></tr>
+  <tr><td><b>Amarachi</b></td><td>n/a</td><td>None</td><td>n/a</td><td><span class="pill lost">Lost</span></td><td>Jul 2026</td></tr>
  </tbody></table></div>
  <div class="two" style="margin-top:16px">
   <div class="card pad"><h3>Signed creators: what's wrong</h3><p style="margin:0;font-size:15px">Both signed stores are built and priced but have had no visitors. Sunday's contract requires the CREATIVE Whop link to be the only commercial link in his TikTok bio, with daily posts. Zero visitors means the link is missing or not being promoted.</p></div>
@@ -411,5 +478,5 @@ addEventListener("hashchange",route);route();
 const links=[...document.querySelectorAll("#nav a")];
 }
 </script>
-<script src="/weekly-reports/weeks.js?v=2026121507"></script>
+<script src="/weekly-reports/weeks.js?v=2026121508"></script>
 </body></html>
