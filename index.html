@@ -7,16 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0a111f);--side:light-dark(#ffffff,#0d1527);--card:light-dark(#ffffff,#111b30);--line:light-dark(#e1e6ef,#1e2a44);--ink:light-dark(#0f172a,#e8eef8);--mute:light-dark(#5a667c,#93a3bd);--acc:light-dark(#2563eb,#4c8dff);--accs:light-dark(#e7efff,#14254a);--warn:light-dark(#b45309,#f5b04c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#080c1a;--side:rgba(10,15,32,.82);--card:rgba(20,27,52,.62);--line:rgba(150,165,220,.14);--ink:#eef1fb;--mute:#9aa5c4;--acc:#8b7cff;--acc2:#3fa9ff;--accs:rgba(139,124,255,.14);--warn:#f5b04c;--grad:linear-gradient(120deg,#8b7cff,#3fa9ff)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(900px 600px at 85% -10%,rgba(63,169,255,.16),transparent 60%),radial-gradient(800px 700px at 20% 10%,rgba(139,124,255,.18),transparent 60%),radial-gradient(900px 900px at 60% 110%,rgba(139,124,255,.10),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 a{color:var(--acc);text-decoration:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -24px rgba(0,0,0,.7)}
 .mute{color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mute);padding:12px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--accs) 45%,transparent)}
+th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mute);padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(139,124,255,.07)}
 td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 .r{text-align:right}
@@ -29,7 +28,7 @@ tr:last-child td{border-bottom:0}
 
 <style>
 .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
-aside{background:var(--side);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;padding:26px 18px;display:flex;flex-direction:column;gap:22px}
+aside{background:var(--side);backdrop-filter:blur(16px);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;padding:26px 18px;display:flex;flex-direction:column;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
 .brand img{width:32px;height:32px;border-radius:8px}
 .wk{font-size:13px;color:var(--mute);line-height:1.45}.wk b{display:block;color:var(--ink);font-size:14px}
@@ -39,7 +38,7 @@ aside nav a span{width:22px;height:22px;border-radius:6px;background:var(--accs)
 aside nav a:hover,aside nav a.on{background:var(--accs);color:var(--ink)}
 aside .ft{margin-top:auto;font-size:12.5px;color:var(--mute)}
 main{padding:44px 48px 80px;max-width:1080px;width:100%}
-@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:sticky;height:auto;z-index:9;flex-direction:row;align-items:center;padding:10px 16px;gap:14px;border-right:0;border-bottom:1px solid var(--line)}aside .wk,aside .ft{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{white-space:nowrap;padding:8px 10px}aside nav a span{display:none}main{padding:28px 18px 64px}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:sticky;height:auto;z-index:9;flex-direction:row;align-items:center;padding:10px 16px;gap:14px;border-right:0;border-bottom:1px solid var(--line)}aside .wk,aside .ft{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{white-space:nowrap;padding:8px 10px;flex:none}aside .brand{flex:none}aside nav{flex:1}aside nav a span{display:none}main{padding:28px 18px 64px}}
 </style>
 <div class="shell">
 <aside>
@@ -62,35 +61,45 @@ main{padding:44px 48px 80px;max-width:1080px;width:100%}
 <style>
 .sec{margin-bottom:64px}
 .sh{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
-.sh span{color:var(--acc);font-weight:800;font-size:15px}
+.sh span{background:var(--grad);color:#fff;font-weight:800;font-size:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;align-self:center}
 h2{font-size:26px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.3px}
 .sub{color:var(--mute);margin:0 0 22px;font-size:15px}
 h3{font-size:17px;margin:28px 0 12px}
-.note{border-left:3px solid var(--acc);background:var(--accs);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:16px;font-size:15px}
+.note{border-left:3px solid var(--acc);background:rgba(139,124,255,.1);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:16px;font-size:15px}
 .note b{display:block;margin-bottom:3px}
 </style>
 
 <style>
-.hero{margin-bottom:28px}
-.eb{color:var(--acc);font-weight:600;font-size:14px;margin:0 0 8px}
+.hero{margin-bottom:22px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,rgba(8,12,26,.35),rgba(8,12,26,.92) 70%),url(shots/hero-banner.jpg) center top/cover}
+.hb{padding:44px 40px 32px;position:relative}
+.hlogo{width:64px;height:64px;border-radius:16px;border:2px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(139,124,255,.45);margin-bottom:18px}
+.mosaic{display:flex;align-items:center;flex-wrap:wrap;margin-top:26px;padding-left:10px}
+.mosaic img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #0b1020;margin-left:-10px}
+.mosaic span{margin-left:14px;font-size:14px;color:var(--mute);font-weight:500}
+@media(max-width:600px){.hb{padding:30px 22px 24px}.mosaic img{width:32px;height:32px}}
+.eb{color:#c9c2ff;font-weight:600;font-size:14px;margin:0 0 8px}
 h1{font-size:clamp(30px,4.2vw,42px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.8px}
 .lead{font-size:17px;color:var(--mute);max-width:720px;margin:0}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}
-.kpi{padding:18px 20px}.kpi b{display:block;font-size:30px;line-height:1.1;font-weight:800}.kpi span{display:block;font-size:14px;font-weight:600;margin-top:4px}.kpi small{color:var(--mute);font-size:13px}
-.kpi.a b{color:var(--acc)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.kpi{padding:18px 20px}.kpi b{display:block;font-size:32px;line-height:1.1;font-weight:800}.kpi span{display:block;font-size:14px;font-weight:600;margin-top:4px}.kpi small{color:var(--mute);font-size:13px}
+.kpi.a b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .pad{padding:20px 22px}
 ul.ls{margin:0;padding:0;list-style:none}ul.ls li{padding:10px 0 10px 18px;border-bottom:1px solid var(--line);position:relative;font-size:15px}ul.ls li:last-child{border:0}
 ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
-.dec{border-color:var(--acc)}
+.dec{border-color:rgba(139,124,255,.55);background:linear-gradient(160deg,rgba(139,124,255,.18),rgba(20,27,52,.62))}
 .dec h3,.pad h3{margin:0 0 8px}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="summary">
  <div class="hero">
-  <p class="eb">Weekly report · Week ending Tuesday 15 December 2026</p>
-  <h1>Our stores are ready. Traffic is the gap.</h1>
-  <p class="lead">All four CREATIVE stores are live and priced, but none has made a sale yet. This week we restarted outreach: 24 creators were scouted and profiled, a personal opener was written for each, and two replied within about an hour.</p>
+  <div class="hb">
+   <img class="hlogo" src="img/logo.jpg" alt="CREATIVE logo">
+   <p class="eb">Weekly report · Week ending Tuesday 15 December 2026</p>
+   <h1>Our stores are ready.<br>Traffic is the gap.</h1>
+   <p class="lead">All four CREATIVE stores are live and priced, but none has made a sale yet. This week we restarted outreach: 24 creators were scouted and profiled, a personal opener was written for each, and two replied within about an hour.</p>
+   <div class="mosaic" aria-label="Prospects profiled this week"><img src="img/osaretin.jpg" alt=""><img src="img/stammer.jpg" alt=""><img src="img/meifila.jpg" alt=""><img src="img/talesbypre.jpg" alt=""><img src="img/smileke.jpg" alt=""><img src="img/nainoo.jpg" alt=""><img src="img/blackwolf.jpg" alt=""><img src="img/success.jpg" alt=""><img src="img/grind.jpg" alt=""><img src="img/rackz.jpg" alt=""><img src="img/psyche.jpg" alt=""><img src="img/aurelia.jpg" alt=""><img src="img/toomuch.jpg" alt=""><img src="img/alpha.jpg" alt=""><img src="img/lyrical.jpg" alt=""><img src="img/cct.jpg" alt=""><img src="img/drlang.jpg" alt=""><img src="img/givemeprove.jpg" alt=""><span>24 creators profiled this week</span></div>
+  </div>
  </div>
  <div class="kpis">
   <div class="card kpi"><b>$0</b><span>Revenue to date</span><small>All stores, all time</small></div>
@@ -121,10 +130,21 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
 .pt summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:12px}
 .pt table{border-top:1px solid var(--line)}
 .pts{display:grid;gap:10px;margin-top:12px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.shot{margin:0;overflow:hidden}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;cursor:zoom-in;border-bottom:1px solid var(--line)}
+.shot figcaption{padding:12px 16px;font-size:13.5px;color:var(--mute)}.shot figcaption b{display:block;color:var(--ink);font-size:15px}
+@media(max-width:760px){.gal{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="stores">
  <div class="sh"><span>2</span><h2>Store performance</h2></div>
  <p class="sub">Checked on Whop, 15 December 2026</p>
+ <div class="gal">
+  <figure class="card shot"><img class="zoom" src="shots/store-creative.jpg" alt="CREATIVE store on Whop"><figcaption><b>CREATIVE</b>Agency hub · 8 products</figcaption></figure>
+  <figure class="card shot"><img class="zoom" src="shots/store-sundaze.jpg" alt="Sundaze Media store on Whop"><figcaption><b>Sundaze Media</b>Sunday · 3 products</figcaption></figure>
+  <figure class="card shot"><img class="zoom" src="shots/store-gylt.jpg" alt="Get Your Life Together store on Whop"><figcaption><b>Get Your Life Together</b>Ade · 4 products</figcaption></figure>
+ </div>
+ <p class="mute" style="font-size:13.5px;margin:-6px 0 18px">Screenshots of our live Whop stores. Click any image to enlarge.</p>
  <div class="card scroll"><table class="stack"><thead><tr><th>Business</th><th>Creator</th><th class="r">Products</th><th class="r">Users</th><th class="r">Paying</th><th class="r">Revenue</th><th class="r">Visitors</th></tr></thead><tbody>
   <tr><td><b>CREATIVE</b></td><td>Agency hub</td><td class="r">8</td><td class="r">6</td><td class="r">0</td><td class="r">$0</td><td class="r mute">No site</td></tr>
   <tr><td><b>Sundaze Media</b></td><td>Sunday (@sundaze45)</td><td class="r">3</td><td class="r">1</td><td class="r">0</td><td class="r">$0</td><td class="r">0</td></tr>
@@ -145,7 +165,7 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
 .ev::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--acc);background:var(--bg)}
 .ev b{color:var(--acc);margin-right:8px}
 .pill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
-.pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill.on{background:var(--grad);border-color:transparent;color:#fff}
 </style>
 <section class="sec" id="partners">
  <div class="sh"><span>3</span><h2>Creator partnerships</h2></div>
@@ -169,7 +189,7 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
 <style>
 .fun{padding:20px 22px;display:grid;gap:12px}
 .fr{display:grid;grid-template-columns:110px minmax(0,1fr) 36px;gap:14px;align-items:center;font-size:15px}
-.fr .bar{height:26px;border-radius:6px;background:var(--accs);overflow:hidden}.fr .bar i{display:block;height:100%;background:var(--acc)}
+.fr .bar{height:26px;border-radius:6px;background:var(--accs);overflow:hidden}.fr .bar i{display:block;height:100%;background:var(--grad)}
 .fr b{text-align:right}
 </style>
 <section class="sec" id="pipeline">
@@ -193,12 +213,12 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
 <style>
 .filt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .filt button{font:inherit;font-size:14px;min-height:42px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.filt button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.filt button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
 .filt button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.pc{padding:18px 20px}
+.pc{padding:0;overflow:hidden}.pc .in{padding:16px 20px 20px}.pc .sn{display:block;width:100%;height:250px;object-fit:cover;object-position:top;cursor:zoom-in;border-bottom:1px solid var(--line);background:#fff}
 .ph{display:flex;gap:13px;align-items:center;margin-bottom:12px}
-.ph img,.ph i{width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line)}
+.ph img,.ph i{box-shadow:0 0 0 2px rgba(139,124,255,.5);width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line)}
 .ph i{display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--mute);background:var(--accs)}
 .ph h4{margin:0;font-size:16px}.ph small{color:var(--mute);font-size:13px}
 .ph .pill{margin-left:auto}
@@ -217,30 +237,30 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
 
 <style>
 .chats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.chat{padding:20px}
+.chat{padding:20px}.cs{display:block;width:100%;height:340px;object-fit:cover;object-position:center 78%;border-radius:12px;border:1px solid var(--line);margin:14px 0 0;cursor:zoom-in}
 .chat .hd{display:flex;gap:12px;align-items:center;margin-bottom:14px}.chat .hd img{width:44px;height:44px;border-radius:50%}
 .chat .hd h4{margin:0}.chat .hd small{color:var(--mute);font-size:13px}
 .msg{max-width:88%;padding:10px 14px;border-radius:12px;margin-bottom:8px;font-size:14.5px}
 .msg small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
-.us{margin-left:auto;background:var(--accs);border:1px solid var(--acc)}
-.them{background:var(--bg);border:1px solid var(--line)}
+.us{margin-left:auto;background:linear-gradient(120deg,rgba(139,124,255,.28),rgba(63,169,255,.22));border:1px solid rgba(139,124,255,.5)}
+.them{background:rgba(255,255,255,.04);border:1px solid var(--line)}
 .nx{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px}.nx p{margin:0 0 6px}.nx b{color:var(--acc)}
 @media(max-width:900px){.chats{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="conversations">
  <div class="sh"><span>6</span><h2>Outreach conversations</h2></div>
- <p class="sub">Every reply, word for word</p>
+ <p class="sub">Every reply, word for word, with the original screenshot. Click a screenshot to enlarge.</p>
  <div class="chats">
   <div class="card chat"><div class="hd"><img src="img/talesbypre.jpg" alt=""><div><h4>TalesbyPre</h4><small>43.6K followers · accepted 14 Dec, 11:33 PM</small></div></div>
    <div class="msg us"><small>CREATIVE · 14 Dec, 10:31 PM</small>Hello TalesbyPre 👑 "The Dead King's Bride" is beautiful, the visuals and the story pulled me right in. How long does one episode take you to make? 🌸</div>
    <div class="msg them"><small>TalesbyPre · 11:33 PM</small>Hii good evening.</div>
    <div class="msg them"><small>TalesbyPre</small>Depends on the app you're using. One episode (7min plus video) takes at least 4-5hours to make.</div>
-   <div class="nx"><p><b>Our read:</b> Warm and detailed. 4–5 hours per episode is a skill others would pay to learn, so this is a course opportunity.</p><p style="margin:0"><b>Next message:</b> "Hii, hope your day's going well! 🌸 4–5 hours for one episode, wow. That's serious work, and it really shows in the quality. Do you do everything yourself, from the story to the visuals? And do people ever ask you how you make them? 👀"</p></div></div>
+   <img class="cs zoom" src="shots/chat-talesbypre.jpg" alt="TalesbyPre conversation screenshot"><div class="nx"><p><b>Our read:</b> Warm and detailed. 4–5 hours per episode is a skill others would pay to learn, so this is a course opportunity.</p><p style="margin:0"><b>Next message:</b> "Hii, hope your day's going well! 🌸 4–5 hours for one episode, wow. That's serious work, and it really shows in the quality. Do you do everything yourself, from the story to the visuals? And do people ever ask you how you make them? 👀"</p></div></div>
   <div class="card chat"><div class="hd"><img src="img/nainoo.jpg" alt=""><div><h4>Nainoo</h4><small>@itsnainoo · 110K followers · accepted 14 Dec, 11:45 PM</small></div></div>
    <div class="msg us"><small>CREATIVE · 14 Dec, 10:37 PM</small>Hey @itsnainoo 😄 "Why Mewtwo block the hit" is legendary 😂 Your face says everything. Which one of your videos is your personal favourite? 🙌</div>
    <div class="msg them"><small>Nainoo · 11:45 PM</small>😂👍</div>
    <div class="msg them"><small>Nainoo</small>This one</div>
-   <div class="nx"><p><b>Our read:</b> Friendly but brief. Keep it light and learn their goals before any offer.</p><p style="margin:0"><b>Next message:</b> "Haha I knew it 😂 That one's a classic. Honestly, 13.5M likes from 'random things just 4 fun' is crazy. Are you just keeping the page fun, or do you have bigger plans for it? 👀"</p></div></div>
+   <img class="cs zoom" src="shots/chat-nainoo.jpg" alt="Nainoo conversation screenshot"><div class="nx"><p><b>Our read:</b> Friendly but brief. Keep it light and learn their goals before any offer.</p><p style="margin:0"><b>Next message:</b> "Haha I knew it 😂 That one's a classic. Honestly, 13.5M likes from 'random things just 4 fun' is crazy. Are you just keeping the page fun, or do you have bigger plans for it? 👀"</p></div></div>
  </div>
 </section>
 
@@ -282,6 +302,8 @@ ol.steps{margin:0;padding-left:20px;font-size:15px}ol.steps li{padding:7px 0}
 <p class="mute" style="font-size:13px;border-top:1px solid var(--line);padding-top:18px">CREATIVE. Creators create, we build the business around it. Confidential, for CREATIVE management.</p>
 </main>
 </div>
+<dialog id="lb" aria-label="Enlarged image"><img alt=""><button type="button" aria-label="Close">×</button></dialog>
+<style>#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}#lb::backdrop{background:rgba(4,6,14,.86);backdrop-filter:blur(4px)}#lb img{display:block;max-width:94vw;max-height:90vh;border-radius:12px}#lb button{position:fixed;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;cursor:pointer}</style>
 
 <script>
 {
@@ -318,14 +340,16 @@ const P=[
 ["unfiltered man","@unfiltered_man2","unfiltered","23.5K","595.2K","C","Masculinity podcast clips","“Explores masculinity… carefully edited”","Pinned video 1.1M views","No","Reposted clips: copyright risk.",""],
 ["Parenting Insights","@xibbnnnyl86","parenting","18.9K","250.1K","C","Parenting clips","“Expert insights for raising confident, happy kids”","145.3K and 134.1K views","No","Reposted clips: copyright risk.",""],
 ["4li.apex","@4li.apex","","n/a","n/a","C","Gym & mindset","Story only","n/a","Unknown","Check the profile before contacting.",""]];
+const SH={talesbypre:"shots/chat-talesbypre.jpg"};"osaretin stammer meifila smileke nainoo blackwolf success grind rackz psyche aurelia toomuch alpha lyrical cct drlang givemeprove unfiltered parenting".split(" ").forEach(n=>SH[n]="shots/p-"+n+".jpg");
 const G={A:"Best fit",B:"Possible",C:"Long shot"};
 const ini=n=>n.replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
-const card=p=>`<article class="card pc"><div class="ph">${p[2]?`<img src="img/${p[2]}.jpg" alt="">`:`<i>${e(ini(p[0]))}</i>`}<div><h4>${e(p[0])}</h4><small>${e(p[1])}</small></div><span class="pill${p[11]?" on":""}">${e(p[11]||"Opener ready")}</span></div><div class="ps"><div><b>${e(p[3])}</b>followers</div><div><b>${e(p[4])}</b>likes</div><div class="g"><b>${G[p[5]]}</b>priority</div></div><dl><dt>Niche</dt><dd>${e(p[6])}</dd><dt>Profile</dt><dd>${e(p[7])}</dd><dt>Top content</dt><dd>${e(p[8])}</dd><dt>Selling</dt><dd>${e(p[9])}</dd><dt>Notes</dt><dd>${e(p[10])}</dd></dl></article>`;
+const card=p=>`<article class="card pc">${SH[p[2]]?`<img class="sn zoom" src="${SH[p[2]]}" alt="${e(p[0])} TikTok profile">`:""}<div class="in"><div class="ph">${p[2]?`<img src="img/${p[2]}.jpg" alt="">`:`<i>${e(ini(p[0]))}</i>`}<div><h4>${e(p[0])}</h4><small>${e(p[1])}</small></div><span class="pill${p[11]?" on":""}">${e(p[11]||"Opener ready")}</span></div><div class="ps"><div><b>${e(p[3])}</b>followers</div><div><b>${e(p[4])}</b>likes</div><div class="g"><b>${G[p[5]]}</b>priority</div></div><dl><dt>Niche</dt><dd>${e(p[6])}</dd><dt>Profile</dt><dd>${e(p[7])}</dd><dt>Top content</dt><dd>${e(p[8])}</dd><dt>Selling</dt><dd>${e(p[9])}</dd><dt>Notes</dt><dd>${e(p[10])}</dd></dl></div></article>`;
 const pg=document.getElementById("pg");
 const show=g=>{pg.innerHTML=P.filter(p=>g==="all"||p[5]===g).map(card).join("");document.querySelectorAll("#filt button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===g)))};
 document.getElementById("filt").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)show(b.dataset.g)});
 show("all");
 
+const lb=document.getElementById("lb");document.addEventListener("click",ev=>{const z=ev.target.closest(".zoom");if(z){lb.querySelector("img").src=z.src;lb.querySelector("img").alt=z.alt;lb.showModal()}else if(ev.target===lb||ev.target.closest("#lb button"))lb.close()});
 const links=[...document.querySelectorAll("#nav a")];
 const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}},{rootMargin:"-30% 0px -60% 0px"});
 document.querySelectorAll("section.sec").forEach(s=>io.observe(s));
