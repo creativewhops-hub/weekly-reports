@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CREATIVE weekly reports</title>
+<meta name="claude:search" content="A professional dark weekly report website for a creator-business agency, with a side menu of numbered sections: summary and key numbers, store performance with product tables, creator partnerships, prospect pipeline, filterable prospect profile cards, outreach conversations, issues and next week's plan, and an archive of weeks. It resembles a company performance report or investor update in a portfolio style.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080c1a;--side:rgba(10,15,32,.82);--card:rgba(20,27,52,.62);--line:rgba(150,165,220,.14);--ink:#eef1fb;--mute:#9aa5c4;--acc:#8b7cff;--acc2:#3fa9ff;--accs:rgba(139,124,255,.14);--warn:#f5b04c;--grad:linear-gradient(120deg,#8b7cff,#3fa9ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 600px at 85% -10%,rgba(63,169,255,.16),transparent 60%),radial-gradient(800px 700px at 20% 10%,rgba(139,124,255,.18),transparent 60%),radial-gradient(900px 900px at 60% 110%,rgba(139,124,255,.10),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+a{color:var(--acc);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -24px rgba(0,0,0,.7)}
+.mute{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mute);padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(139,124,255,.07)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;color:var(--mute);font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body data-week="2026-12-15">
+
+<style>
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);backdrop-filter:blur(16px);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;padding:26px 18px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.brand img{width:32px;height:32px;border-radius:8px}
+.wk{font-size:13px;color:var(--mute);line-height:1.45}.wk b{display:block;color:var(--ink);font-size:14px}
+aside nav{display:flex;flex-direction:column;gap:2px}
+aside nav a{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:14.5px;padding:9px 10px;border-radius:8px}
+aside nav a span{width:22px;height:22px;border-radius:6px;background:var(--accs);color:var(--acc);font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+aside nav a:hover,aside nav a.on{background:var(--accs);color:var(--ink)}
+aside .ft{margin-top:auto;font-size:12.5px;color:var(--mute)}
+main{padding:44px 48px 80px;max-width:1080px;width:100%}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:sticky;height:auto;z-index:9;flex-direction:row;align-items:center;padding:10px 16px;gap:14px;border-right:0;border-bottom:1px solid var(--line)}aside .wk,aside .ft{display:none}aside nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}aside nav a{white-space:nowrap;padding:8px 10px;flex:none}aside .brand{flex:none}aside nav{flex:1}aside nav a span{display:none}main{padding:28px 18px 64px}}
+</style>
+<div class="shell">
+<aside>
+ <div class="brand"><img src="img/logo.jpg" alt="">CREATIVE</div>
+ <div class="wk"><b>Weekly report</b>Week ending Tuesday<br>15 December 2026</div>
+ <nav id="nav">
+  <a href="#summary"><span>1</span>Summary</a>
+  <a href="#stores"><span>2</span>Stores</a>
+  <a href="#partners"><span>3</span>Partnerships</a>
+  <a href="#pipeline"><span>4</span>Pipeline</a>
+  <a href="#prospects"><span>5</span>Prospects</a>
+  <a href="#conversations"><span>6</span>Conversations</a>
+  <a href="#plan"><span>7</span>Issues and plan</a>
+  <a href="#archive"><span>8</span>Past weeks</a>
+ </nav>
+ <div class="ft">Prepared in Doha, Qatar<br>Sources: Whop, Flozy, TikTok</div>
+</aside>
+<main>
+<style>
+.weeks{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 0 22px;padding:4px 0}
+.wt{flex:none;display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:200px}
+.wt b{font-size:15px}.wt small{font-size:12.5px;color:var(--mute)}
+.wt.on{background:var(--grad);border-color:transparent;color:#fff}.wt.on small{color:rgba(255,255,255,.85)}
+.wt.nx{border-style:dashed;opacity:.7}
+a.wt:not(.on):hover{border-color:var(--acc)}
+a.wt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<nav class="weeks" id="weeks" aria-label="Weekly reports"><a class="wt on" href="/weekly-reports/" aria-current="page"><b>Tue 15 Dec 2026</b><small>Published 2:29 PM · updated 6:00 PM, Qatar time</small></a></nav>
+<script src="/weekly-reports/weeks.js"></script>
+
+<style>
+.sec{margin-bottom:64px}
+.sh{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+.sh span{background:var(--grad);color:#fff;font-weight:800;font-size:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;align-self:center}
+h2{font-size:26px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.3px}
+.sub{color:var(--mute);margin:0 0 22px;font-size:15px}
+h3{font-size:17px;margin:28px 0 12px}
+.note{border-left:3px solid var(--acc);background:rgba(139,124,255,.1);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:16px;font-size:15px}
+.note b{display:block;margin-bottom:3px}
+</style>
+
+<style>
+.hero{margin-bottom:22px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,rgba(8,12,26,.35),rgba(8,12,26,.92) 70%),url(shots/hero-banner.jpg) center top/cover}
+.hb{padding:44px 40px 32px;position:relative}
+.hlogo{width:64px;height:64px;border-radius:16px;border:2px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(139,124,255,.45);margin-bottom:18px}
+.mosaic{display:flex;align-items:center;flex-wrap:wrap;margin-top:26px;padding-left:10px}
+.mosaic img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #0b1020;margin-left:-10px}
+.mosaic span{margin-left:14px;font-size:14px;color:var(--mute);font-weight:500}
+@media(max-width:600px){.hb{padding:30px 22px 24px}.mosaic img{width:32px;height:32px}}
+.eb{color:#c9c2ff;font-weight:600;font-size:14px;margin:0 0 8px}
+h1{font-size:clamp(30px,4.2vw,42px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.8px}
+.lead{font-size:17px;color:var(--mute);max-width:720px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}
+.kpi{padding:18px 20px}.kpi b{display:block;font-size:32px;line-height:1.1;font-weight:800}.kpi span{display:block;font-size:14px;font-weight:600;margin-top:4px}.kpi small{color:var(--mute);font-size:13px}
+.kpi.a b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.pad{padding:20px 22px}
+ul.ls{margin:0;padding:0;list-style:none}ul.ls li{padding:10px 0 10px 18px;border-bottom:1px solid var(--line);position:relative;font-size:15px}ul.ls li:last-child{border:0}
+ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.dec{border-color:rgba(139,124,255,.55);background:linear-gradient(160deg,rgba(139,124,255,.18),rgba(20,27,52,.62))}
+.dec h3,.pad h3{margin:0 0 8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="summary">
+ <div class="hero">
+  <div class="hb">
+   <img class="hlogo" src="img/logo.jpg" alt="CREATIVE logo">
+   <p class="eb">Weekly report · Tuesday 15 December 2026 · Published 2:29 PM, Qatar time</p>
+   <h1>Our stores are ready.<br>Traffic is the gap.</h1>
+   <p class="lead">All four CREATIVE stores are live and priced, but none has made a sale yet. This week we restarted outreach: 24 creators were scouted and profiled, a personal opener was written for each, and two replied within about an hour.</p>
+   <div class="mosaic" aria-label="Prospects profiled this week"><img src="img/osaretin.jpg" alt=""><img src="img/stammer.jpg" alt=""><img src="img/meifila.jpg" alt=""><img src="img/talesbypre.jpg" alt=""><img src="img/smileke.jpg" alt=""><img src="img/nainoo.jpg" alt=""><img src="img/blackwolf.jpg" alt=""><img src="img/success.jpg" alt=""><img src="img/grind.jpg" alt=""><img src="img/rackz.jpg" alt=""><img src="img/psyche.jpg" alt=""><img src="img/aurelia.jpg" alt=""><img src="img/toomuch.jpg" alt=""><img src="img/alpha.jpg" alt=""><img src="img/lyrical.jpg" alt=""><img src="img/cct.jpg" alt=""><img src="img/drlang.jpg" alt=""><img src="img/givemeprove.jpg" alt=""><span>24 creators profiled this week</span></div>
+  </div>
+ </div>
+ <div class="kpis">
+  <div class="card kpi"><b>$0</b><span>Revenue to date</span><small>All stores, all time</small></div>
+  <div class="card kpi"><b>4</b><span>Businesses on Whop</span><small>21 live products</small></div>
+  <div class="card kpi"><b>9</b><span>Store users</span><small>All on free products</small></div>
+  <div class="card kpi"><b>2</b><span>Signed creators</span><small>Sunday and Ade</small></div>
+  <div class="card kpi a"><b>24</b><span>Prospects profiled</span><small>7 best fits</small></div>
+  <div class="card kpi a"><b>2</b><span>Prospect replies</span><small>TalesbyPre and Nainoo</small></div>
+ </div>
+ <div class="two">
+  <div class="card pad"><h3>What happened this week</h3><ul class="ls">
+   <li><b>Outreach restarted.</b> 58 TikTok screenshots reviewed, giving 24 creators. Each was profiled and sent a personal opener with no pitch.</li>
+   <li><b>First replies.</b> TalesbyPre (43.6K, AI African stories) and Nainoo (110K, memes) answered within about an hour.</li>
+   <li><b>TalesbyOma (701K).</b> She agreed to a 30/70 partnership, but after we sent the contract she blocked us. We are moving forward with other creators.</li>
+   <li><b>Systems tidied.</b> Flozy pipeline updated, contract template fixed, and this report website set up.</li></ul></div>
+  <div class="card pad dec"><h3>Decision needed from management</h3>
+   <p style="margin:0 0 10px;font-size:15px">Our two signed creators, Sunday and Ade, have stores with <b>zero visitors</b>. Their contracts require the store link in their bio and regular posts with a call to action.</p>
+   <p style="margin:0;font-size:15px">We recommend a direct call with both this week to enforce those terms <b>before signing anyone new</b>.</p></div>
+ </div>
+</section>
+
+<style>
+.pt summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 20px;min-height:44px;font-weight:600}
+.pt summary::-webkit-details-marker{display:none}
+.pt summary::after{content:"+";color:var(--acc);font-size:20px;font-weight:600}
+.pt[open] summary::after{content:"–"}
+.pt summary small{color:var(--mute);font-weight:500;margin-left:auto;margin-right:8px}
+.pt summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:12px}
+.pt table{border-top:1px solid var(--line)}
+.pts{display:grid;gap:10px;margin-top:12px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.shot{margin:0;overflow:hidden}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;cursor:zoom-in;border-bottom:1px solid var(--line)}
+.shot figcaption{padding:12px 16px;font-size:13.5px;color:var(--mute)}.shot figcaption b{display:block;color:var(--ink);font-size:15px}
+@media(max-width:760px){.gal{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="stores">
+ <div class="sh"><span>2</span><h2>Store performance</h2></div>
+ <p class="sub">Checked on Whop, 15 December 2026</p>
+ <div class="gal">
+  <figure class="card shot"><img class="zoom" src="shots/store-creative.jpg" alt="CREATIVE store on Whop"><figcaption><b>CREATIVE</b>Agency hub · 8 products</figcaption></figure>
+  <figure class="card shot"><img class="zoom" src="shots/store-sundaze.jpg" alt="Sundaze Media store on Whop"><figcaption><b>Sundaze Media</b>Sunday · 3 products</figcaption></figure>
+  <figure class="card shot"><img class="zoom" src="shots/store-gylt.jpg" alt="Get Your Life Together store on Whop"><figcaption><b>Get Your Life Together</b>Ade · 4 products</figcaption></figure>
+ </div>
+ <p class="mute" style="font-size:13.5px;margin:-6px 0 18px">Screenshots of our live Whop stores. Click any image to enlarge.</p>
+ <div class="card scroll"><table class="stack"><thead><tr><th>Business</th><th>Creator</th><th class="r">Products</th><th class="r">Users</th><th class="r">Paying</th><th class="r">Revenue</th><th class="r">Visitors</th></tr></thead><tbody>
+  <tr><td><b>CREATIVE</b></td><td>Agency hub</td><td class="r">8</td><td class="r">6</td><td class="r">0</td><td class="r">$0</td><td class="r mute">No site</td></tr>
+  <tr><td><b>Sundaze Media</b></td><td>Sunday (@sundaze45)</td><td class="r">3</td><td class="r">1</td><td class="r">0</td><td class="r">$0</td><td class="r">0</td></tr>
+  <tr><td><b>Get Your Life Together</b></td><td>Ade (Building Discipline)</td><td class="r">4</td><td class="r">2</td><td class="r">0</td><td class="r">$0</td><td class="r">0</td></tr>
+  <tr><td><b>The Gulf &amp; Beyond – AI Video Lab</b></td><td>To confirm</td><td class="r">6</td><td class="r">0</td><td class="r">0</td><td class="r">$0</td><td class="r">0</td></tr>
+  <tr><td><b>Total</b></td><td></td><td class="r"><b>21</b></td><td class="r"><b>9</b></td><td class="r"><b>0</b></td><td class="r"><b>$0</b></td><td class="r"><b>0</b></td></tr>
+ </tbody></table></div>
+ <p class="mute" style="font-size:13.5px;margin:10px 0 0">Visitor counts last read 26 November. Users are counted per product.</p>
+ <h3>Product catalogue</h3>
+ <div class="pts" id="cat"></div>
+ <div class="note"><b>Open items</b>Get Your Life Together shows one item under Payments to check, and the owner of The Gulf &amp; Beyond needs confirming so it can be tracked in Flozy.</div>
+</section>
+
+<style>
+.tl{position:relative;padding-left:28px;margin-top:6px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.ev{position:relative;padding:0 0 16px}
+.ev::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--acc);background:var(--bg)}
+.ev b{color:var(--acc);margin-right:8px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
+.pill.on{background:var(--grad);border-color:transparent;color:#fff}
+</style>
+<section class="sec" id="partners">
+ <div class="sh"><span>3</span><h2>Creator partnerships</h2></div>
+ <p class="sub">Signed and lost deals, from Flozy and our contracts</p>
+ <div class="card scroll"><table class="stack"><thead><tr><th>Creator</th><th>Audience</th><th>Store</th><th>Terms</th><th>Status</th><th>Since</th></tr></thead><tbody>
+  <tr><td><b>Sunday</b> (@sundaze45)</td><td>~77K TikTok</td><td>Sundaze Media</td><td>50/50 net revenue</td><td><span class="pill on">Signed</span></td><td>Aug 2026</td></tr>
+  <tr><td><b>Ade</b> (Building Discipline)</td><td>n/a</td><td>Get Your Life Together</td><td>Per contract</td><td><span class="pill on">Signed</span></td><td>Jul 2026</td></tr>
+  <tr><td><b>TalesbyOma</b> (Jessica)</td><td>701K TikTok</td><td>Not built</td><td>30/70 (agreed)</td><td><span class="pill">Lost</span></td><td>26 Nov 2026</td></tr>
+  <tr><td><b>Amarachi</b></td><td>n/a</td><td>None</td><td>n/a</td><td><span class="pill">Lost</span></td><td>Jul 2026</td></tr>
+ </tbody></table></div>
+ <div class="two" style="margin-top:16px">
+  <div class="card pad"><h3>Signed creators: what's wrong</h3><p style="margin:0;font-size:15px">Both signed stores are built and priced but have had no visitors. Sunday's contract requires the CREATIVE Whop link to be the only commercial link in his TikTok bio, with daily posts. Zero visitors means the link is missing or not being promoted.</p></div>
+  <div class="card pad"><h3>TalesbyOma: what happened</h3><div class="tl">
+   <div class="ev"><b>9 Nov</b>She agreed to partner and shared her details.</div>
+   <div class="ev"><b>12 Nov</b>Contract drafted: 30/70 split in her favour, Nigerian law.</div>
+   <div class="ev"><b>26 Nov</b>After receiving the contract, she blocked our account. Moved to Lost.</div>
+   <div class="ev" style="padding:0"><b>Next</b>Moving forward with TalesbyPre and the other best fits.</div></div></div>
+ </div>
+</section>
+
+<style>
+.fun{padding:20px 22px;display:grid;gap:12px}
+.fr{display:grid;grid-template-columns:110px minmax(0,1fr) 36px;gap:14px;align-items:center;font-size:15px}
+.fr .bar{height:26px;border-radius:6px;background:var(--accs);overflow:hidden}.fr .bar i{display:block;height:100%;background:var(--grad)}
+.fr b{text-align:right}
+</style>
+<section class="sec" id="pipeline">
+ <div class="sh"><span>4</span><h2>Prospect pipeline</h2></div>
+ <p class="sub">New outreach started 14 December 2026. Openers carry a compliment and a question, with no pitch; the partnership is raised once a conversation starts.</p>
+ <div class="card fun">
+  <div class="fr"><span>Profiled</span><div class="bar"><i style="width:100%"></i></div><b>24</b></div>
+  <div class="fr"><span>Best fits</span><div class="bar"><i style="width:29%"></i></div><b>7</b></div>
+  <div class="fr"><span>Replied</span><div class="bar"><i style="width:8.3%"></i></div><b>2</b></div>
+  <div class="fr"><span>Call booked</span><div class="bar"><i style="width:0"></i></div><b>0</b></div>
+  <div class="fr"><span>Signed</span><div class="bar"><i style="width:0"></i></div><b>0</b></div>
+ </div>
+ <div class="card scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Priority</th><th class="r">Creators</th><th>Who they are</th><th>Approach</th></tr></thead><tbody>
+  <tr><td><b>Best fit</b></td><td class="r">7</td><td>Face-on-camera creators and AI storytellers with no product</td><td>Contact first; course or community offer</td></tr>
+  <tr><td><b>Possible</b></td><td class="r">9</td><td>Engaged but faceless pages, memes, psychology</td><td>Contact second; membership offer</td></tr>
+  <tr><td><b>Long shot</b></td><td class="r">8</td><td>Very large or already selling</td><td>Contact last; "grow what you have" offer</td></tr>
+ </tbody></table></div>
+ <p class="mute" style="font-size:13.5px;margin:10px 0 0">A further 21 leads from May 2026 have had no activity in Flozy and will be re-contacted or closed next week.</p>
+</section>
+
+<style>
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.filt button{font:inherit;font-size:14px;min-height:42px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.filt button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pc{padding:0;overflow:hidden}.pc .in{padding:16px 20px 20px}.pc .sn{display:block;width:100%;height:250px;object-fit:cover;object-position:top;cursor:zoom-in;border-bottom:1px solid var(--line);background:#fff}
+.ph{display:flex;gap:13px;align-items:center;margin-bottom:12px}
+.ph img,.ph i{box-shadow:0 0 0 2px rgba(139,124,255,.5);width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line)}
+.ph i{display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--mute);background:var(--accs)}
+.ph h4{margin:0;font-size:16px}.ph small{color:var(--mute);font-size:13px}
+.ph .pill{margin-left:auto}
+.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding:10px 0;margin-bottom:12px;font-size:12.5px;color:var(--mute)}
+.ps b{display:block;font-size:17px;color:var(--ink)}.ps .g b{color:var(--acc);font-size:14px;padding-top:3px}
+.pc dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+.pc dt{color:var(--mute)}.pc dd{margin:0}
+@media(max-width:760px){.pg{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="prospects">
+ <div class="sh"><span>5</span><h2>Prospect profiles</h2></div>
+ <p class="sub">Taken from TikTok profiles and videos, 14 December 2026. "n/a" means the figure wasn't visible in our screenshots.</p>
+ <div class="filt" id="filt"><button aria-pressed="true" data-g="all">All 24</button><button aria-pressed="false" data-g="A">Best fits 7</button><button aria-pressed="false" data-g="B">Possible 9</button><button aria-pressed="false" data-g="C">Long shots 8</button></div>
+ <div class="pg" id="pg"></div>
+</section>
+
+<style>
+.chats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chat{padding:20px}.cs{display:block;width:100%;height:340px;object-fit:cover;object-position:center 78%;border-radius:12px;border:1px solid var(--line);margin:14px 0 0;cursor:zoom-in}
+.chat .hd{display:flex;gap:12px;align-items:center;margin-bottom:14px}.chat .hd img{width:44px;height:44px;border-radius:50%}
+.chat .hd h4{margin:0}.chat .hd small{color:var(--mute);font-size:13px}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;margin-bottom:8px;font-size:14.5px}
+.msg small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.us{margin-left:auto;background:linear-gradient(120deg,rgba(139,124,255,.28),rgba(63,169,255,.22));border:1px solid rgba(139,124,255,.5)}
+.them{background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.nx{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px}.nx p{margin:0 0 6px}.nx b{color:var(--acc)}
+@media(max-width:900px){.chats{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="conversations">
+ <div class="sh"><span>6</span><h2>Outreach conversations</h2></div>
+ <p class="sub">Every reply, word for word, with the original screenshot. Click a screenshot to enlarge.</p>
+ <div class="chats">
+  <div class="card chat"><div class="hd"><img src="img/talesbypre.jpg" alt=""><div><h4>TalesbyPre</h4><small>43.6K followers · accepted 14 Dec, 11:33 PM</small></div></div>
+   <div class="msg us"><small>CREATIVE · 14 Dec, 10:31 PM</small>Hello TalesbyPre 👑 "The Dead King's Bride" is beautiful, the visuals and the story pulled me right in. How long does one episode take you to make? 🌸</div>
+   <div class="msg them"><small>TalesbyPre · 11:33 PM</small>Hii good evening.</div>
+   <div class="msg them"><small>TalesbyPre</small>Depends on the app you're using. One episode (7min plus video) takes at least 4-5hours to make.</div>
+   <img class="cs zoom" src="shots/chat-talesbypre.jpg" alt="TalesbyPre conversation screenshot"><div class="nx"><p><b>Our read:</b> Warm and detailed. 4–5 hours per episode is a skill others would pay to learn, so this is a course opportunity.</p><p style="margin:0"><b>Next message:</b> "Hii, hope your day's going well! 🌸 4–5 hours for one episode, wow. That's serious work, and it really shows in the quality. Do you do everything yourself, from the story to the visuals? And do people ever ask you how you make them? 👀"</p></div></div>
+  <div class="card chat"><div class="hd"><img src="img/nainoo.jpg" alt=""><div><h4>Nainoo</h4><small>@itsnainoo · 110K followers · accepted 14 Dec, 11:45 PM</small></div></div>
+   <div class="msg us"><small>CREATIVE · 14 Dec, 10:37 PM</small>Hey @itsnainoo 😄 "Why Mewtwo block the hit" is legendary 😂 Your face says everything. Which one of your videos is your personal favourite? 🙌</div>
+   <div class="msg them"><small>Nainoo · 11:45 PM</small>😂👍</div>
+   <div class="msg them"><small>Nainoo</small>This one</div>
+   <img class="cs zoom" src="shots/chat-nainoo.jpg" alt="Nainoo conversation screenshot"><div class="nx"><p><b>Our read:</b> Friendly but brief. Keep it light and learn their goals before any offer.</p><p style="margin:0"><b>Next message:</b> "Haha I knew it 😂 That one's a classic. Honestly, 13.5M likes from 'random things just 4 fun' is crazy. Are you just keeping the page fun, or do you have bigger plans for it? 👀"</p></div></div>
+ </div>
+</section>
+
+<style>
+ol.steps{margin:0;padding-left:20px;font-size:15px}ol.steps li{padding:7px 0}
+</style>
+<section class="sec" id="plan">
+ <div class="sh"><span>7</span><h2>Issues and next week's plan</h2></div>
+ <p class="sub">What held us back, and what we will do in the week ending 22 December 2026</p>
+ <div class="card scroll"><table class="stack"><thead><tr><th>Issue</th><th>Impact</th><th>Action</th></tr></thead><tbody>
+  <tr><td><b>No store traffic</b></td><td>$0 revenue across all 4 stores</td><td>Call Sunday and Ade; confirm bio links and posts with a call to action</td></tr>
+  <tr><td><b>Lost a large prospect</b></td><td>TalesbyOma (701K) blocked us after receiving the contract</td><td>Move forward with TalesbyPre and the other best fits</td></tr>
+  <tr><td><b>Stale pipeline</b></td><td>21 leads untouched since May</td><td>Re-contact or close next week</td></tr>
+  <tr><td><b>Unclear ownership</b></td><td>The Gulf &amp; Beyond isn't tracked</td><td>Confirm the creator and add it to Flozy</td></tr>
+ </tbody></table></div>
+ <div class="two" style="margin-top:16px">
+  <div class="card pad"><h3>Plan</h3><ol class="steps">
+   <li>Send the second message to TalesbyPre and Nainoo; raise the partnership once they're engaged.</li>
+   <li>Send openers to the remaining best fits, then the possible group; follow up once after 3–4 days.</li>
+   <li>Book at least one discovery call, with the contract ready to send the same day.</li>
+   <li>Call Sunday and Ade about store links and calls to action.</li>
+   <li>Check the GYLT payment, confirm The Gulf &amp; Beyond's owner, and clean up the 21 old leads.</li></ol></div>
+  <div class="card scroll"><table><thead><tr><th>Target</th><th class="r">This week</th><th class="r">Next week</th></tr></thead><tbody>
+   <tr><td>Prospect replies</td><td class="r">2</td><td class="r"><b>6+</b></td></tr>
+   <tr><td>Discovery calls booked</td><td class="r">0</td><td class="r"><b>1+</b></td></tr>
+   <tr><td>Store visitors</td><td class="r">0</td><td class="r"><b>First visitors</b></td></tr>
+   <tr><td>Revenue</td><td class="r">$0</td><td class="r"><b>First sale</b></td></tr></tbody></table></div>
+ </div>
+</section>
+
+<section class="sec" id="archive" style="margin-bottom:24px">
+ <div class="sh"><span>8</span><h2>Past weeks</h2></div>
+ <p class="sub">A new report is added every Tuesday by 4 PM, Qatar time, as a new tab at the top of the page. Earlier weeks stay exactly as they were published.</p>
+ <div class="card scroll"><table class="stack"><thead><tr><th>Week ending</th><th>Headline</th><th>Published</th></tr></thead><tbody>
+  <tr><td><b>Tue 15 Dec 2026</b></td><td>Stores ready, traffic is the gap; outreach restarted with 24 prospects</td><td>15 Dec 2026, 2:29 PM Qatar (updated 6:00 PM)</td></tr>
+ </tbody></table></div>
+</section>
+
+<p class="mute" style="font-size:13px;border-top:1px solid var(--line);padding-top:18px">CREATIVE. Creators create, we build the business around it. Confidential, for CREATIVE management.</p>
+</main>
+</div>
+<dialog id="lb" aria-label="Enlarged image"><img alt=""><button type="button" aria-label="Close">×</button></dialog>
+<style>#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}#lb::backdrop{background:rgba(4,6,14,.86);backdrop-filter:blur(4px)}#lb img{display:block;max-width:94vw;max-height:90vh;border-radius:12px}#lb button{position:fixed;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;cursor:pointer}</style>
+
+<script>
+{
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S=[
+ ["CREATIVE (agency hub)",[["Follow CREATIVE","Free",4],["Creative Partnership","Free",2],["Done-For-You Business Launch","$275 / month",0],["The Creator Business Blueprint","$97",0],["Creator Monetiz (name cut off in Whop)","$78.99",0],["DM Script Vault","$33.99",0],["Creative Partner Network","$29.99 / month",0],["Outreach Inner Circle","$14.99 / month",0]]],
+ ["Sundaze Media",[["Sundaze Free Pass","Free",1],["Sundaze VIP","$15 / month",0],["Sundaze Fan Club","$5 / month",0]]],
+ ["Get Your Life Together",[["Beginner Reset","Free",2],["Inner Circle","$79 / month",0],["30-Day Life Reset","$47",0],["GYLT Accountability Membership","$19 / month",0]]],
+ ["The Gulf & Beyond – AI Video Lab",[["The Midnight Commercial","Free",0],["Cinematic Worlds","$20 / month",0],["Ads That Sell","$20 / month",0],["Voice & Character","$20 / month",0],["Director's Cut","$20 / month",0],["The Lens","$19 / month",0]]]];
+document.getElementById("cat").innerHTML=S.map((s,i)=>`<details class="card pt"${i===0?" open":""}><summary>${e(s[0])}<small>${s[1].length} products</small></summary><div class="scroll"><table><thead><tr><th>Product</th><th>Price</th><th class="r">Users</th><th class="r">Revenue</th></tr></thead><tbody>${s[1].map(p=>`<tr><td>${e(p[0])}</td><td>${e(p[1])}</td><td class="r">${p[2]}</td><td class="r">$0</td></tr>`).join("")}</tbody></table></div></details>`).join("");
+
+const P=[
+["John Osaretin","@jsaretin","osaretin","96.8K","1.8M","A","Nigerian mindset & discipline","“Nothing is set in stone. Everything is perspective.” hub.jsaretin.com, goes LIVE","“This GUY don ANALYZE how DISCIPLINE day SPOIL people life”: 20.9K likes, 5.4K saves","Hub site","Talks to camera, highly engaged. Closest fit to our Get Your Life Together model.",""],
+["Stammer Rants","@stamrantz","stammer","56.7K","1.3M","A","Nigerian relationship talks","“A jolly good fellow… who wants to touch lives”","Pinned videos 349K–388K views; “Relationship of convenience”: 34.1K likes","No","Strong comment engagement, no offer yet.",""],
+["unique.meifila","@unique.meifila","meifila","86.8K","6.4M","A","Real talk, Florida","“Truth over comfort”, “Official account & only account”, goes LIVE","Pinned videos at 1.3M and 234.4K views","No","Very high likes for her size; regular LIVEs.",""],
+["TalesbyPre","TalesbyPre","talesbypre","43.6K","n/a","A","AI African stories","“Stories that touch. Characters that stay.”","“The Dead King’s Bride” Part 1: 71.2K likes","No","4–5 hours per episode: strong course angle.","Replied 14 Dec"],
+["Rine Tales","@RineTales","","n/a","n/a","A","AI African stories","Profile not yet captured","“Part 3 The Swap”: 201.9K likes, 25.7K saves","No","Same format as TalesbyOma, big episode reach.",""],
+["CHI AI TALES","CHI AI TALES","","n/a","n/a","A","AI drama stories","Profile not yet captured","“Pamela’s Burden” Part 1: 32.9K likes","No","Emotional AI drama series.",""],
+["Farvi Stories","Farvi Stories","","Under 10K","n/a","A","AI family comedy","Profile not yet captured","“Propose! Or Else” Part 2: 83K likes","No","Small but hungry; asking fans to help reach 10K.",""],
+["SMILE KE","@smilekeofficial","smileke","436.4K","13.5M","B","Kenyan memes & satire","“Memes • Satire • Social Commentary”, “For Business Don’t DM”, WhatsApp channel","Recent posts at 329.4K and 982.2K views","Subscription, fan group","Prefers business contact via the WhatsApp channel.",""],
+["Nainoo","@itsnainoo","nainoo","110.0K","13.5M","B","Memes & reactions","“Random things Just4fun”","King Charles post 11.1M views; Mewtwo 971.9K likes","Subscription","Favourite video is the Mewtwo one; short, friendly replies.","Replied 14 Dec"],
+["Black Wolf","@theblackwolf038","blackwolf","272.4K","1.9M","B","Motivation & positivity","“Motivation, positivity, real life.” LIVE","Pinned videos 2.2M–4.4M views","Subscription","Faceless motivation page.",""],
+["Success.addictss","@success.addictss","success","131.1K","4.3M","B","Motivation quotes","“Society of winners | Fueling your Hustle | Daily motivation”","Up to 36.9K views recently","No","Faceless celebrity-quote clips.",""],
+["Grind Vision","@grind.visi0n","grind","16.3K","47.6K","B","Hustle & inspiration","“Hustle | Inspire | Grind”","“So he stopped waiting for rescue…”: 8.5K likes","Subscription","Small, growing page.",""],
+["Internet Rackz","@internet.rackz","rackz","22.7K","693.7K","B","Business & wealth mindset","“Business | Wealth | Motivation”, Linktree","One video at 796.7K views","Linktree","Faceless motivation captions.",""],
+["Psyche & Bonds","@psychebonds","psyche","38K","597.3K","B","Relationship psychology","“Relationship, psychology and mutual bonds”","Pinned videos 355K–767K views","No","Original animated style.",""],
+["Aurelia","@lewd.otter3062","aurelia","43.5K","514.4K","B","Psychology facts","No bio captured","“14 eye-opening images”: 6.2K views","No","List-style psychology posts.",""],
+["ToO MuCh","@usasiwoqlxv","toomuch","77.8K","1.7M","B","Relationship & feelings","No bio captured","Up to 60.7K views","No","Faceless emotional clips.",""],
+["Alpha Motivation","@alphamotivation0","alpha","5.2M","208.3M","C","Motivation clips","“Let’s get after it”","Recent posts up to 16.2K views","No","Very large; reposted clips.",""],
+["Lyrical Villa","@lyricalvilla","lyrical","4.1M","62.2M","C","Afrobeats lyrics","“Afrobeats • Lyrics • Curated Content”, LV insider","Pinned videos 6.6M and 4.8M views","Subscription, paid ads","Already runs a business.",""],
+["CCT","@..ven1","cct","1.1M","16M","C","Mood edits (CapCut)","“capcut ID: Johnv107”","Up to 588.8K views","Subscription","Could sell an editing course or templates.",""],
+["Dr. Lang","@deislandcoach","drlang","103.8K","1.9M","C","Relationship & accountability coach","“Accountability.” Stan store","142K and 106.1K views","Stan store, subscription","Coach already selling.",""],
+["Give Me Prove","@givemeprove","givemeprove","20.6K","1M","C","Street debate interviews","“Paid editing course available Dm”","Pinned videos 2M and 1.9M views","Editing course","Already selling a course.",""],
+["unfiltered man","@unfiltered_man2","unfiltered","23.5K","595.2K","C","Masculinity podcast clips","“Explores masculinity… carefully edited”","Pinned video 1.1M views","No","Reposted clips: copyright risk.",""],
+["Parenting Insights","@xibbnnnyl86","parenting","18.9K","250.1K","C","Parenting clips","“Expert insights for raising confident, happy kids”","145.3K and 134.1K views","No","Reposted clips: copyright risk.",""],
+["4li.apex","@4li.apex","","n/a","n/a","C","Gym & mindset","Story only","n/a","Unknown","Check the profile before contacting.",""]];
+const SH={talesbypre:"shots/chat-talesbypre.jpg"};"osaretin stammer meifila smileke nainoo blackwolf success grind rackz psyche aurelia toomuch alpha lyrical cct drlang givemeprove unfiltered parenting".split(" ").forEach(n=>SH[n]="shots/p-"+n+".jpg");
+const G={A:"Best fit",B:"Possible",C:"Long shot"};
+const ini=n=>n.replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const card=p=>`<article class="card pc">${SH[p[2]]?`<img class="sn zoom" src="${SH[p[2]]}" alt="${e(p[0])} TikTok profile">`:""}<div class="in"><div class="ph">${p[2]?`<img src="img/${p[2]}.jpg" alt="">`:`<i>${e(ini(p[0]))}</i>`}<div><h4>${e(p[0])}</h4><small>${e(p[1])}</small></div><span class="pill${p[11]?" on":""}">${e(p[11]||"Opener ready")}</span></div><div class="ps"><div><b>${e(p[3])}</b>followers</div><div><b>${e(p[4])}</b>likes</div><div class="g"><b>${G[p[5]]}</b>priority</div></div><dl><dt>Niche</dt><dd>${e(p[6])}</dd><dt>Profile</dt><dd>${e(p[7])}</dd><dt>Top content</dt><dd>${e(p[8])}</dd><dt>Selling</dt><dd>${e(p[9])}</dd><dt>Notes</dt><dd>${e(p[10])}</dd></dl></div></article>`;
+const pg=document.getElementById("pg");
+const show=g=>{pg.innerHTML=P.filter(p=>g==="all"||p[5]===g).map(card).join("");document.querySelectorAll("#filt button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===g)))};
+document.getElementById("filt").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)show(b.dataset.g)});
+show("all");
+
+const lb=document.getElementById("lb");document.addEventListener("click",ev=>{const z=ev.target.closest(".zoom");if(z){lb.querySelector("img").src=z.src;lb.querySelector("img").alt=z.alt;lb.showModal()}else if(ev.target===lb||ev.target.closest("#lb button"))lb.close()});
+const links=[...document.querySelectorAll("#nav a")];
+const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}},{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll("section.sec").forEach(s=>io.observe(s));
+}
+</script>
+</body></html>
