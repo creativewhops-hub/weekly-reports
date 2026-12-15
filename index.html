@@ -7,129 +7,200 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080c1a;--side:rgba(10,15,32,.82);--card:rgba(20,27,52,.62);--line:rgba(150,165,220,.14);--ink:#eef1fb;--mute:#b4bfdc;--acc:#8b7cff;--acc2:#3fa9ff;--accs:rgba(139,124,255,.14);--warn:#f5b04c;--grad:linear-gradient(120deg,#8b7cff,#3fa9ff)}
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--line:#e4e7ee;--line2:#eef0f5;--ink:#0f172a;--ink2:#334155;--mute:#64748b;--acc:#4f46e5;--accs:#eef2ff;--ok:#059669;--oks:#ecfdf5;--warn:#b45309;--warns:#fffbeb;--bad:#dc2626;--bads:#fef2f2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(900px 600px at 85% -10%,rgba(63,169,255,.16),transparent 60%),radial-gradient(800px 700px at 20% 10%,rgba(139,124,255,.18),transparent 60%),radial-gradient(900px 900px at 60% 110%,rgba(139,124,255,.10),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
 a{color:var(--acc);text-decoration:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -24px rgba(0,0,0,.7)}
-.mute{color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:13px;font-weight:700;color:var(--mute);padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(139,124,255,.07)}
-td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.mute{color:var(--mute)}.r{text-align:right}.scroll{overflow-x:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--mute);padding:10px 14px;border-bottom:1px solid var(--line);background:#f8fafc;white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2)}
+td b{color:var(--ink)}
 tr:last-child td{border-bottom:0}
-.r{text-align:right}
-.scroll{overflow-x:auto}
-@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;color:var(--mute);font-size:12.5px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+tbody tr:hover td{background:#fafbfd}
+/* shell */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:.02em;padding:4px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand small{display:block;font-size:11.5px;font-weight:500;color:var(--mute);letter-spacing:0}
+.grp{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mute);margin:12px 8px 6px}
+.wl{display:flex;flex-direction:column;gap:4px}
+.wl .wt{display:block;padding:8px 10px;border-radius:8px;border:1px solid transparent;color:var(--ink2)}
+.wl .wt b{display:block;font-size:14px;font-weight:600}.wl .wt small{font-size:11.5px;color:var(--mute)}
+.wl .wt.on{background:var(--accs);border-color:#c7d2fe}.wl .wt.on b{color:var(--acc)}
+.wl .wt.nx{opacity:.6;border-style:dashed;border-color:var(--line)}
+aside nav{display:flex;flex-direction:column;gap:2px}
+aside nav a{display:flex;gap:10px;align-items:center;color:var(--ink2);font-size:14px;font-weight:500;padding:8px 10px;border-radius:8px}
+aside nav a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--mute)}
+aside nav a:hover{background:#f1f5f9}
+aside nav a.on{background:var(--accs);color:var(--acc);font-weight:600}aside nav a.on svg{color:var(--acc)}
+aside nav a:focus-visible,.hb-btn:focus-visible,.pn a:focus-visible,.weeksel a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+aside .ft{margin-top:auto;font-size:12px;color:var(--mute);padding:12px 8px 0;border-top:1px solid var(--line)}
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.crumb{font-size:13px;color:var(--mute)}.crumb b{color:var(--ink);font-weight:600}
+.weeksel{margin-left:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.weeksel .wt{display:flex;flex-direction:column;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink2);white-space:nowrap;line-height:1.3}
+.weeksel .wt b{font-size:13px;font-weight:600}.weeksel .wt small{font-size:11px;color:var(--mute)}
+.weeksel .wt.on{border-color:var(--acc);background:var(--accs)}.weeksel .wt.on b{color:var(--acc)}
+.weeksel .wt.nx{border-style:dashed;opacity:.65}
+main{min-width:0}
+.content{padding:26px 28px 60px;max-width:1180px}
+/* sections as pages */
+.sec{display:none}.sec.show{display:block}
+.no-js .sec{display:block}
+.ph1{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sh{display:flex;align-items:center;gap:10px;margin:0}
+.sh span{display:none}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:-.3px}
+h2{font-size:22px;line-height:1.3;margin:0;font-weight:700;letter-spacing:-.2px}
+.sub{color:var(--mute);margin:4px 0 20px;font-size:14px}
+h3{font-size:15px;font-weight:600;margin:24px 0 10px}
+.note{border:1px solid #fde68a;background:var(--warns);border-radius:10px;padding:12px 16px;margin-top:16px;font-size:14px;color:#78350f}
+.note b{display:block;margin-bottom:2px;color:#92400e}
+/* overview header */
+.hero{margin-bottom:18px}
+.hb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start;padding:22px 24px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.hlogo{width:52px;height:52px;border-radius:10px;grid-row:span 3}
+.eb{margin:0;font-size:12.5px;font-weight:600;color:var(--acc)}
+.lead{margin:0;font-size:15px;color:var(--ink2);max-width:760px}
+.mosaic{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;margin-top:12px;padding-left:8px}
+.mosaic img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-8px;box-shadow:0 0 0 1px var(--line)}
+.mosaic span{margin-left:10px;font-size:13px;color:var(--mute)}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.kpi{padding:14px 16px}
+.kpi span{display:block;font-size:12.5px;font-weight:500;color:var(--mute);order:-1}
+.kpi{display:flex;flex-direction:column}
+.kpi b{font-size:26px;font-weight:700;line-height:1.2;margin:4px 0 2px;color:var(--ink)}
+.kpi small{font-size:12px;color:var(--mute)}
+.kpi.a b{color:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.pad{padding:18px 20px}
+.pad h3,.dec h3{margin:0 0 10px}
+ul.ls{margin:0;padding:0;list-style:none}ul.ls li{padding:9px 0 9px 16px;border-bottom:1px solid var(--line2);position:relative;font-size:14px;color:var(--ink2)}ul.ls li:last-child{border:0}
+ul.ls li b{color:var(--ink)}
+ul.ls li::before{content:"";position:absolute;left:0;top:17px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.dec{border-left:4px solid var(--warn)}
+.dec p{color:var(--ink2)}
+/* stores */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 12px}
+.shot{margin:0;overflow:hidden}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;cursor:zoom-in;border-bottom:1px solid var(--line)}
+.shot figcaption{padding:10px 14px;font-size:13px;color:var(--mute)}.shot figcaption b{display:block;color:var(--ink);font-size:14px}
+.pts{display:grid;gap:8px;margin-top:10px}
+.pt summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;min-height:44px;font-weight:600;font-size:14px}
+.pt summary::-webkit-details-marker{display:none}
+.pt summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0}
+.pt[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.pt summary small{color:var(--mute);font-weight:500;margin-left:auto}
+.pt summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:10px}
+.pt table{border-top:1px solid var(--line)}
+/* pills */
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#f1f5f9;color:var(--mute);white-space:nowrap}
+.pill.on{background:var(--oks);color:var(--ok)}
+/* timeline */
+.tl{position:relative;padding-left:24px;margin-top:4px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;padding:0 0 14px;font-size:14px;color:var(--ink2)}
+.ev::before{content:"";position:absolute;left:-23px;top:5px;width:10px;height:10px;border-radius:50%;border:2px solid var(--acc);background:#fff}
+.ev b{color:var(--ink);margin-right:8px}
+/* funnel */
+.fun{padding:18px 20px;display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:14px;align-items:center;font-size:14px;color:var(--ink2)}
+.fr .bar{height:22px;border-radius:5px;background:#f1f5f9;overflow:hidden}.fr .bar i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.fr b{text-align:right;color:var(--ink)}
+/* prospects */
+.filt{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#fff;margin:0 0 16px;flex-wrap:wrap}
+.filt button{font:inherit;font-size:13px;font-weight:500;min-height:36px;padding:0 14px;border-radius:7px;border:0;background:transparent;color:var(--ink2);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--acc);color:#fff}
+.filt button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{overflow:hidden;display:flex;flex-direction:column}
+.pc .sn{display:block;width:100%;height:170px;object-fit:cover;object-position:top;cursor:zoom-in;border-bottom:1px solid var(--line);background:#fff}
+.pc .in{padding:14px 16px 16px}
+.ph{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.ph img,.ph i{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}
+.ph i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:var(--acc);background:var(--accs)}
+.ph h4{margin:0;font-size:14.5px}.ph small{color:var(--mute);font-size:12px}
+.ph .pill{margin-left:auto}
+.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f8fafc;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:11.5px;color:var(--mute)}
+.ps b{display:block;font-size:15px;color:var(--ink)}.ps .g b{color:var(--acc);font-size:13px;padding-top:2px}
+.pc dl{display:grid;grid-template-columns:82px minmax(0,1fr);gap:5px 10px;margin:0;font-size:13px}
+.pc dt{color:var(--mute)}.pc dd{margin:0;color:var(--ink2)}
+/* chats */
+.chats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.chat{padding:18px}
+.chat .hd{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line2)}.chat .hd img{width:40px;height:40px;border-radius:50%}
+.chat .hd h4{margin:0;font-size:15px}.chat .hd small{color:var(--mute);font-size:12.5px}
+.msg{max-width:86%;padding:9px 13px;border-radius:12px;margin-bottom:8px;font-size:14px}
+.msg small{display:block;font-size:11.5px;margin-bottom:2px;opacity:.75}
+.us{margin-left:auto;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.them{background:#f1f5f9;color:var(--ink);border-bottom-left-radius:4px}
+.cs{display:block;width:100%;height:300px;object-fit:cover;object-position:center 80%;border-radius:8px;border:1px solid var(--line);margin:14px 0 0;cursor:zoom-in}
+.nx{border-top:1px solid var(--line2);margin-top:14px;padding-top:12px;font-size:13.5px;color:var(--ink2)}.nx p{margin:0 0 6px}.nx b{color:var(--ink)}
+ol.steps{margin:0;padding-left:20px;font-size:14px;color:var(--ink2)}ol.steps li{padding:6px 0}
+/* prev/next */
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.pn a{display:flex;flex-direction:column;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;min-width:180px}
+.pn a small{color:var(--mute);font-weight:500;font-size:12px}
+.pn a.nx2{margin-left:auto;text-align:right}
+.pn a:hover{border-color:var(--acc)}
+.foot{font-size:12px;color:var(--mute);margin-top:30px}
+/* lightbox */
+#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}#lb::backdrop{background:rgba(15,23,42,.75)}#lb img{display:block;max-width:94vw;max-height:90vh;border-radius:10px}#lb button{position:fixed;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;cursor:pointer}
+/* mobile */
+.mtop,.scrim,.hb-btn{display:none}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}
+.hb-btn{display:grid;width:42px;height:42px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);place-items:center;cursor:pointer;flex:none}
+.hb-btn i,.hb-btn i::before,.hb-btn i::after{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative}
+.hb-btn i::before,.hb-btn i::after{content:"";position:absolute;left:0}.hb-btn i::before{top:-6px}.hb-btn i::after{top:6px}
+aside{position:fixed;z-index:40;top:0;left:0;bottom:0;width:min(84vw,300px);height:auto;transform:translateX(-102%);transition:transform .2s ease;box-shadow:12px 0 40px rgba(15,23,42,.2)}
+body.menu aside{transform:none}
+body.menu .scrim{display:block;position:fixed;inset:0;z-index:30;background:rgba(15,23,42,.4)}
+.top{padding:10px 14px;gap:10px}.weeksel{margin-left:0;width:100%}
+.content{padding:18px 14px 48px}.two,.chats,.gal{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pg{grid-template-columns:1fr}.hb{grid-template-columns:1fr}.hlogo{grid-row:auto}.mosaic{grid-column:1}h1{font-size:22px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;color:var(--mute);font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body data-week="2026-12-15">
 
-<style>
-.shell{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
-aside{background:var(--side);backdrop-filter:blur(16px);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 18px;display:flex;flex-direction:column;gap:14px}
-.grp{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--mute);margin:10px 10px 0}
-.wl{display:flex;flex-direction:column;gap:6px}
-.wl .wt{min-width:0;padding:10px 14px}
-.wl .wt b{font-size:15px}
-.wl .wt small{font-size:12px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px;letter-spacing:.02em}
-.brand img{width:40px;height:40px;border-radius:10px}
-.wk{font-size:13px;color:var(--mute);line-height:1.45}.wk b{display:block;color:var(--ink);font-size:14px}
-aside nav{display:flex;flex-direction:column;gap:2px}
-aside nav a{display:flex;gap:12px;align-items:center;color:var(--ink);font-size:16px;font-weight:600;padding:10px 12px;border-radius:10px}
-aside nav a span{width:26px;height:26px;border-radius:7px;background:var(--accs);color:#cfc8ff;font-size:13px;font-weight:800;display:grid;place-items:center;flex:none}
-aside nav a:hover{background:rgba(139,124,255,.12)}aside nav a.on{background:rgba(139,124,255,.22);box-shadow:inset 3px 0 0 var(--acc)}aside nav a.on span{background:var(--grad);color:#fff}
-aside nav a:focus-visible,.hb-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-aside .ft{margin-top:auto;font-size:12.5px;color:var(--mute)}
-main{padding:44px 48px 80px;max-width:1080px;width:100%}
-.mtop{display:none}
-.scrim{display:none}
-@media(max-width:900px){.shell{grid-template-columns:1fr}
-.mtop{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;padding:10px 14px;background:rgba(8,12,26,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.mtop .brand{font-size:17px}.mtop .brand img{width:34px;height:34px}
-.mtop .cw{margin-left:auto;font-size:13px;font-weight:700;color:#d6d0ff;text-align:right;line-height:1.25}
-.hb-btn{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
-.hb-btn i,.hb-btn i::before,.hb-btn i::after{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;position:relative}
-.hb-btn i::before,.hb-btn i::after{content:"";position:absolute;left:0}.hb-btn i::before{top:-7px}.hb-btn i::after{top:7px}
-aside{position:fixed;z-index:40;top:0;left:0;bottom:0;width:min(86vw,330px);height:auto;transform:translateX(-102%);transition:transform .25s ease;background:#0b1024;box-shadow:20px 0 60px rgba(0,0,0,.6)}
-body.menu aside{transform:none}
-body.menu .scrim{display:block;position:fixed;inset:0;z-index:30;background:rgba(3,5,12,.6)}
-main{padding:22px 16px 64px}.sub{padding-left:0}.mtop .brand span{display:none}}
-
-</style>
-<header class="mtop"><button class="hb-btn" type="button" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="side"><i></i></button><div class="brand"><img src="reports/2026-12-15/img/logo.jpg" alt=""><span>CREATIVE</span></div><div class="cw">Weekly report<br>Tue 15 Dec 2026</div></header>
 <div class="scrim" id="scrim"></div>
 <div class="shell">
 <aside id="side">
- <div class="brand"><img src="reports/2026-12-15/img/logo.jpg" alt="">CREATIVE</div>
- <div class="grp">WEEKLY REPORTS</div>
+ <div class="brand"><img src="reports/2026-12-15/img/logo.jpg" alt=""><div>CREATIVE<small>Weekly reports</small></div></div>
+ <div class="grp">REPORTS</div>
  <div class="wl" id="weeks-side"></div>
- <div class="grp">IN THIS REPORT</div>
+ <div class="grp">THIS REPORT</div>
  <nav id="nav">
-  <a href="#summary"><span>1</span>Summary</a>
-  <a href="#stores"><span>2</span>Stores</a>
-  <a href="#partners"><span>3</span>Partnerships</a>
-  <a href="#pipeline"><span>4</span>Pipeline</a>
-  <a href="#prospects"><span>5</span>Prospects</a>
-  <a href="#conversations"><span>6</span>Conversations</a>
-  <a href="#plan"><span>7</span>Issues and plan</a>
-  <a href="#archive"><span>8</span>Past weeks</a>
+  <a href="#summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Overview</a>
+  <a href="#stores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg>Stores</a>
+  <a href="#partners"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0M3 21a7 7 0 0 1 18 0M12 7a3 3 0 1 0 0-6"/></svg>Partnerships</a>
+  <a href="#pipeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>Pipeline</a>
+  <a href="#prospects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M21 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Prospects</a>
+  <a href="#conversations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>Conversations</a>
+  <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Issues and plan</a>
+  <a href="#archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg>Past weeks</a>
  </nav>
  <div class="ft">Prepared in Doha, Qatar<br>Sources: Whop, Flozy, TikTok</div>
 </aside>
 <main>
-<style>
-.weeks{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 0 22px;padding:4px 0}
-.wt{flex:none;display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:200px}
-.wt b{font-size:17px;font-weight:800}.wt small{font-size:13px;color:var(--mute)}
-.wt.on{background:var(--grad);border-color:transparent;color:#fff}.wt.on small{color:rgba(255,255,255,.85)}
-.wt.nx{border-style:dashed;opacity:.7}
-a.wt:not(.on):hover{border-color:var(--acc)}
-a.wt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-</style>
-<nav class="weeks" id="weeks" aria-label="Weekly reports"><a class="wt on" href="/weekly-reports/" aria-current="page"><b>Tue 15 Dec 2026</b><small>Published 2:29 PM · updated 6:20 PM, Qatar time</small></a></nav>
+<div class="top"><button class="hb-btn" type="button" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="side"><i></i></button><div class="crumb">Weekly reports / <b>Tue 15 Dec 2026</b> / <b id="cur">Overview</b></div><nav class="weeksel" id="weeks" aria-label="Choose a week"><a class="wt on" href="/weekly-reports/" aria-current="page"><b>Tue 15 Dec 2026</b><small>Published 2:29 PM</small></a></nav></div>
+<div class="content">
 
-<style>
-.sec{margin-bottom:64px}
-.sh{display:flex;align-items:baseline;gap:14px;margin:0 0 8px;padding-top:28px;border-top:1px solid var(--line)}
-.sh span{background:var(--grad);color:#fff;font-weight:900;font-size:16px;width:38px;height:38px;flex:none;box-shadow:0 8px 24px -8px rgba(139,124,255,.8);border-radius:8px;display:grid;place-items:center;align-self:center}
-h2{font-size:clamp(26px,3vw,34px);line-height:1.15;margin:0;font-weight:900;letter-spacing:-.6px}
-.sub{color:var(--mute);margin:0 0 24px;font-size:16px;padding-left:52px}
-h3{font-size:19px;font-weight:800;margin:30px 0 14px}
-.note{border-left:3px solid var(--acc);background:rgba(139,124,255,.1);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:16px;font-size:15px}
-.note b{display:block;margin-bottom:3px}
-</style>
 
-<style>
-.hero{margin-bottom:22px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,rgba(8,12,26,.35),rgba(8,12,26,.92) 70%),url(reports/2026-12-15/shots/hero-banner.jpg) center top/cover}
-.hb{padding:44px 40px 32px;position:relative}
-.hlogo{width:64px;height:64px;border-radius:16px;border:2px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(139,124,255,.45);margin-bottom:18px}
-.mosaic{display:flex;align-items:center;flex-wrap:wrap;margin-top:26px;padding-left:10px}
-.mosaic img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #0b1020;margin-left:-10px}
-.mosaic span{margin-left:14px;font-size:14px;color:var(--mute);font-weight:500}
-@media(max-width:600px){.hb{padding:30px 22px 24px}.mosaic img{width:32px;height:32px}}
-.eb{color:#d6d0ff;font-weight:700!important;font-weight:600;font-size:14px;margin:0 0 8px}
-h1{font-size:clamp(36px,5.2vw,58px);line-height:1.04;margin:0 0 16px;font-weight:900;letter-spacing:-1.5px}
-.lead{font-size:19px;color:#d3daee!important;color:var(--mute);max-width:720px;margin:0}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}
-.kpi{padding:22px 24px}.kpi b{display:block;font-size:44px;line-height:1.05;font-weight:900;letter-spacing:-1px}.kpi span{display:block;font-size:15.5px;font-weight:700;margin-top:6px}.kpi small{color:var(--mute);font-size:13px}
-.kpi.a b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.pad{padding:20px 22px}
-ul.ls{margin:0;padding:0;list-style:none}ul.ls li{padding:10px 0 10px 18px;border-bottom:1px solid var(--line);position:relative;font-size:15px}ul.ls li:last-child{border:0}
-ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
-.dec{border-color:rgba(139,124,255,.55);background:linear-gradient(160deg,rgba(139,124,255,.18),rgba(20,27,52,.62))}
-.dec h3,.pad h3{margin:0 0 8px}
-@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
-</style>
 <section class="sec" id="summary">
  <div class="hero">
   <div class="hb">
    <img class="hlogo" src="reports/2026-12-15/img/logo.jpg" alt="CREATIVE logo">
-   <p class="eb">Weekly report · Tuesday 15 December 2026 · Published 2:29 PM, Qatar time</p>
-   <h1>Our stores are ready.<br>Traffic is the gap.</h1>
+   <p class="eb">Weekly report · Tuesday 15 December 2026 · Published 2:29 PM, Qatar time · Updated 6:20 PM</p>
+   <h1>Our stores are ready. Traffic is the gap.</h1>
    <p class="lead">All four CREATIVE stores are live and priced, but none has made a sale yet. This week we restarted outreach: 24 creators were scouted and profiled, a personal opener was written for each, and two replied within about an hour.</p>
    <div class="mosaic" aria-label="Prospects profiled this week"><img src="reports/2026-12-15/img/osaretin.jpg" alt=""><img src="reports/2026-12-15/img/stammer.jpg" alt=""><img src="reports/2026-12-15/img/meifila.jpg" alt=""><img src="reports/2026-12-15/img/talesbypre.jpg" alt=""><img src="reports/2026-12-15/img/smileke.jpg" alt=""><img src="reports/2026-12-15/img/nainoo.jpg" alt=""><img src="reports/2026-12-15/img/blackwolf.jpg" alt=""><img src="reports/2026-12-15/img/success.jpg" alt=""><img src="reports/2026-12-15/img/grind.jpg" alt=""><img src="reports/2026-12-15/img/rackz.jpg" alt=""><img src="reports/2026-12-15/img/psyche.jpg" alt=""><img src="reports/2026-12-15/img/aurelia.jpg" alt=""><img src="reports/2026-12-15/img/toomuch.jpg" alt=""><img src="reports/2026-12-15/img/alpha.jpg" alt=""><img src="reports/2026-12-15/img/lyrical.jpg" alt=""><img src="reports/2026-12-15/img/cct.jpg" alt=""><img src="reports/2026-12-15/img/drlang.jpg" alt=""><img src="reports/2026-12-15/img/givemeprove.jpg" alt=""><span>24 creators profiled this week</span></div>
   </div>
@@ -154,21 +225,6 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
  </div>
 </section>
 
-<style>
-.pt summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 20px;min-height:44px;font-weight:600}
-.pt summary::-webkit-details-marker{display:none}
-.pt summary::after{content:"+";color:var(--acc);font-size:20px;font-weight:600}
-.pt[open] summary::after{content:"–"}
-.pt summary small{color:var(--mute);font-weight:500;margin-left:auto;margin-right:8px}
-.pt summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:12px}
-.pt table{border-top:1px solid var(--line)}
-.pts{display:grid;gap:10px;margin-top:12px}
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
-.shot{margin:0;overflow:hidden}
-.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;cursor:zoom-in;border-bottom:1px solid var(--line)}
-.shot figcaption{padding:12px 16px;font-size:13.5px;color:var(--mute)}.shot figcaption b{display:block;color:var(--ink);font-size:15px}
-@media(max-width:760px){.gal{grid-template-columns:1fr}}
-</style>
 <section class="sec" id="stores">
  <div class="sh"><span>2</span><h2>Store performance</h2></div>
  <p class="sub">Checked on Whop, 15 December 2026</p>
@@ -191,15 +247,6 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
  <div class="note"><b>Open items</b>Get Your Life Together shows one item under Payments to check, and the owner of The Gulf &amp; Beyond needs confirming so it can be tracked in Flozy.</div>
 </section>
 
-<style>
-.tl{position:relative;padding-left:28px;margin-top:6px}
-.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.ev{position:relative;padding:0 0 16px}
-.ev::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--acc);background:var(--bg)}
-.ev b{color:var(--acc);margin-right:8px}
-.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
-.pill.on{background:var(--grad);border-color:transparent;color:#fff}
-</style>
 <section class="sec" id="partners">
  <div class="sh"><span>3</span><h2>Creator partnerships</h2></div>
  <p class="sub">Signed and lost deals, from Flozy and our contracts</p>
@@ -219,12 +266,6 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
  </div>
 </section>
 
-<style>
-.fun{padding:20px 22px;display:grid;gap:12px}
-.fr{display:grid;grid-template-columns:110px minmax(0,1fr) 36px;gap:14px;align-items:center;font-size:15px}
-.fr .bar{height:26px;border-radius:6px;background:var(--accs);overflow:hidden}.fr .bar i{display:block;height:100%;background:var(--grad)}
-.fr b{text-align:right}
-</style>
 <section class="sec" id="pipeline">
  <div class="sh"><span>4</span><h2>Prospect pipeline</h2></div>
  <p class="sub">New outreach started 14 December 2026. Openers carry a compliment and a question, with no pitch; the partnership is raised once a conversation starts.</p>
@@ -243,24 +284,6 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
  <p class="mute" style="font-size:13.5px;margin:10px 0 0">A further 21 leads from May 2026 have had no activity in Flozy and will be re-contacted or closed next week.</p>
 </section>
 
-<style>
-.filt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
-.filt button{font:inherit;font-size:14px;min-height:42px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.filt button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
-.filt button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.pc{padding:0;overflow:hidden}.pc .in{padding:16px 20px 20px}.pc .sn{display:block;width:100%;height:250px;object-fit:cover;object-position:top;cursor:zoom-in;border-bottom:1px solid var(--line);background:#fff}
-.ph{display:flex;gap:13px;align-items:center;margin-bottom:12px}
-.ph img,.ph i{box-shadow:0 0 0 2px rgba(139,124,255,.5);width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line)}
-.ph i{display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--mute);background:var(--accs)}
-.ph h4{margin:0;font-size:16px}.ph small{color:var(--mute);font-size:13px}
-.ph .pill{margin-left:auto}
-.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding:10px 0;margin-bottom:12px;font-size:12.5px;color:var(--mute)}
-.ps b{display:block;font-size:17px;color:var(--ink)}.ps .g b{color:var(--acc);font-size:14px;padding-top:3px}
-.pc dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
-.pc dt{color:var(--mute)}.pc dd{margin:0}
-@media(max-width:760px){.pg{grid-template-columns:1fr}}
-</style>
 <section class="sec" id="prospects">
  <div class="sh"><span>5</span><h2>Prospect profiles</h2></div>
  <p class="sub">Taken from TikTok profiles and videos, 14 December 2026. "n/a" means the figure wasn't visible in our screenshots.</p>
@@ -268,18 +291,6 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
  <div class="pg" id="pg"></div>
 </section>
 
-<style>
-.chats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.chat{padding:20px}.cs{display:block;width:100%;height:340px;object-fit:cover;object-position:center 78%;border-radius:12px;border:1px solid var(--line);margin:14px 0 0;cursor:zoom-in}
-.chat .hd{display:flex;gap:12px;align-items:center;margin-bottom:14px}.chat .hd img{width:44px;height:44px;border-radius:50%}
-.chat .hd h4{margin:0}.chat .hd small{color:var(--mute);font-size:13px}
-.msg{max-width:88%;padding:10px 14px;border-radius:12px;margin-bottom:8px;font-size:14.5px}
-.msg small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
-.us{margin-left:auto;background:linear-gradient(120deg,rgba(139,124,255,.28),rgba(63,169,255,.22));border:1px solid rgba(139,124,255,.5)}
-.them{background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.nx{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px}.nx p{margin:0 0 6px}.nx b{color:var(--acc)}
-@media(max-width:900px){.chats{grid-template-columns:1fr}}
-</style>
 <section class="sec" id="conversations">
  <div class="sh"><span>6</span><h2>Outreach conversations</h2></div>
  <p class="sub">Every reply, word for word, with the original screenshot. Click a screenshot to enlarge.</p>
@@ -300,9 +311,6 @@ ul.ls li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7
  </div>
 </section>
 
-<style>
-ol.steps{margin:0;padding-left:20px;font-size:15px}ol.steps li{padding:7px 0}
-</style>
 <section class="sec" id="plan">
  <div class="sh"><span>7</span><h2>Issues and next week's plan</h2></div>
  <p class="sub">What held us back, and what we will do in the week ending 22 December 2026</p>
@@ -335,11 +343,11 @@ ol.steps{margin:0;padding-left:20px;font-size:15px}ol.steps li{padding:7px 0}
  </tbody></table></div>
 </section>
 
-<p class="mute" style="font-size:13px;border-top:1px solid var(--line);padding-top:18px">CREATIVE. Creators create, we build the business around it. Confidential, for CREATIVE management.</p>
+<p class="foot">CREATIVE. Creators create, we build the business around it. Confidential, for CREATIVE management.</p>
+</div>
 </main>
 </div>
 <dialog id="lb" aria-label="Enlarged image"><img alt=""><button type="button" aria-label="Close">×</button></dialog>
-<style>#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}#lb::backdrop{background:rgba(4,6,14,.86);backdrop-filter:blur(4px)}#lb img{display:block;max-width:94vw;max-height:90vh;border-radius:12px}#lb button{position:fixed;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;cursor:pointer}</style>
 
 <script>
 {
@@ -391,10 +399,13 @@ hb.addEventListener("click",()=>setM(!document.body.classList.contains("menu")))
 document.getElementById("scrim").addEventListener("click",()=>setM(false));
 document.getElementById("side").addEventListener("click",ev=>{if(ev.target.closest("a"))setM(false)});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")setM(false)});
+const SEC=[...document.querySelectorAll("section.sec")],NAMES={summary:"Overview",stores:"Stores",partners:"Partnerships",pipeline:"Pipeline",prospects:"Prospects",conversations:"Conversations",plan:"Issues and plan",archive:"Past weeks"};
+SEC.forEach((x,i)=>{const p=SEC[i-1],n=SEC[i+1],d=document.createElement("div");d.className="pn";d.innerHTML=(p?`<a href="#${p.id}"><small>Previous</small>← ${NAMES[p.id]}</a>`:"")+(n?`<a class="nx2" href="#${n.id}"><small>Next</small>${NAMES[n.id]} →</a>`:"");x.appendChild(d)});
+const route=()=>{const id=(location.hash||"#summary").slice(1),t=SEC.find(x=>x.id===id)||SEC[0];SEC.forEach(x=>x.classList.toggle("show",x===t));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+t.id));document.getElementById("cur").textContent=NAMES[t.id];window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0)};
+addEventListener("load",()=>setTimeout(()=>window.scrollTo(0,0),0));history.scrollRestoration="manual";
+addEventListener("hashchange",route);route();
 const links=[...document.querySelectorAll("#nav a")];
-const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}},{rootMargin:"-30% 0px -60% 0px"});
-document.querySelectorAll("section.sec").forEach(s=>io.observe(s));
 }
 </script>
-<script src="/weekly-reports/weeks.js?v=2026121503"></script>
+<script src="/weekly-reports/weeks.js?v=2026121504"></script>
 </body></html>
